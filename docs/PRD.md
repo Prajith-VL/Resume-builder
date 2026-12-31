@@ -39,10 +39,25 @@ The [decision log](DECISIONS.md) records owner approval. These twelve rules defi
 These [operational rules](DECISIONS.md) supplement the existing journey. The [interface states](DESIGN_SYSTEM.md) distinguish processing from approval and download availability.
 
 - **Submission and progress (OR04, OR06–OR07).** Acknowledge only saved work. Show queued, active and verification progress. A double-click, refresh or network retry returns the same job and result. Explain conflicting changes. Explicit regeneration starts a separate authorized operation.
-- **Interruption (OR08–OR11).** Reopen the same job after browser closure. Explain safe retries, blocked reconciliation and when recovery from a validated checkpoint is available. Preserve the original inputs, drafts and prior results. A late response must not overwrite reviewed work.
+- **Interruption (OR08–OR11).** Reopen the same job after browser closure. Explain safe retries, blocked reconciliation and when recovery from a validated checkpoint is available. Preserve authorized structured inputs, drafts and prior results subject to retention and erasure. A late response must not overwrite reviewed work.
 - **Waiting and cancellation (OR12–OR13).** Show the question, answer and Skip options, 24-hour expiry and cancellation. Release processing capacity while waiting. Recheck capacity and budget on resumption. Explain queue refusal, expiry and per-account conflicts without losing valid input. Cancellation stops further work without promising a refund.
 - **Exhaustion (OR14).** Preserve authentication, profile and resume viewing, manual profile and resume editing, previous interview reports, approved downloads, local document extraction, deterministic scoring and deterministic verification. Preserve drafts and prior approved exports. Block new paid generation, regeneration, AI rewriting, AI-assisted extraction, AI interview preparation and AI-dependent verification when unaffordable.
 - **New exports under restriction (OR14).** Allow only if all approval, factual verification, layout, source, text and link checks can complete without unavailable AI. An edited claim needing AI remains unresolved. Show how to edit, remove or supply evidence without promising verification.
+
+## Privacy and editing requirements
+
+The [privacy specification](SECURITY.md) defines the applicable limits and dependencies. The following extend R1–R8 without changing their identifiers.
+
+| Journey | Acceptance condition |
+| --- | --- |
+| R1–R2 · Identity and upload | Require sign-in and owner access. Show rejection reasons and corrections without exposing private details. Explain original expiry, evidence retained and how to resolve incomplete extraction. |
+| R1–R8 · Session expiry | Stop private operations, require sign-in and recheck ownership. Preserve unsaved changes where feasible for the same user without exposing them to another account. |
+| R2–R5, R8 · External AI | Explain provider, purpose, allowed and excluded data. Let the user inspect the exact minimized fields, correct uncertain redaction, opt in or decline. Require renewed consent on scope, purpose or provider changes. |
+| R1–R8 · Withdrawal | Offer a separate withdrawal action. Stop further transmissions, explain limits on recalling sent information and preserve saved documents. Without consent retain sign-in, local extraction, manual editing, deterministic scoring and checks, existing reports and authorized downloads. Permit new exports only when all checks pass locally. |
+| R1, R6 · Conflicting edits | Use optimistic concurrency. Compare the submitted base revision with the saved revision at write time. Reject a stale save. Preserve unsaved edits where feasible and offer reload, comparison or intentional creation of a new revision after review. Never silently overwrite or transfer claim verification. |
+| R7 · Private files | Authorize the exact permitted revision and artifact on each download. Expiry requires fresh checks. Budget exhaustion alone cannot deny previous valid exports. Explain that local copies are outside remote revocation. |
+| R1–R8 · Removal and erasure | Show which profiles, projects, applications, versions, evidence, reports and downloads will be affected. Distinguish active removal from permanent historical erasure. Confirm destructive scope. Ordinary history preservation yields to authorized deletion. |
+| R1 · Close account | Reauthenticate, review dependencies and confirm. Revoke access immediately, stop processing, explain cleanup and backup timing and report progress or failures without reopening deleted access. |
 
 ## Example that drives development
 

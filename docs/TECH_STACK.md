@@ -53,7 +53,17 @@ Selection authorizes planning. The [experiments](ROADMAP.md) must establish suit
 | Railway | Backend hosting candidate for a single packaged runtime | 3–4 assessment | FastAPI, database, storage and compiler assets | Job interruption, runtime limits, isolation, region and cost |
 | Render | Alternative backend candidate for the same runtime | 3–4 assessment | Same workload and dependencies as Railway | Compare restart behavior, offline rendering, region and cost on identical inputs |
 
-Free-tier-first is a preference. Provider pricing, processing settings, host selection and infrastructure budgets remain unverified and open.
+### D10 deployment prerequisites
+
+[PR16](SECURITY.md) accepts a personal-use-first, free-tier-first strategy. Prefer India-based regions where suitable. Vercel, Railway and Render remain candidates. The selected Supabase Auth, PostgreSQL and Storage stack still needs an approved deployment configuration. Assess a container-capable host for the lightweight worker and an isolated rendering environment within the modular architecture.
+
+- Map actual processing and backup locations, region availability, cross-region transfers and subprocessors for each frontend, backend, identity, database, storage and conditional Gemini configuration. Validate privacy, retention and applicable legal requirements before real use.
+- Compare worker duration and restart limits against the 120-second active deadline, database connection and storage limits, network restrictions, access controls, region and recurring cost. Test private delivery, revocation and applicable RLS under real deployment roles.
+- Prove compiler availability, controlled offline dependencies, filesystem isolation, disabled network and shell access, 15-second and 512 MB bounds, scratch cleanup and output checks in the intended runtime.
+- Verify encrypted backup access, expiration within the 30-day target, independent deletion tracking and isolated restoration. Do not infer capabilities from service tier or price.
+- Keep development synthetic. Unpaid Gemini evaluation is restricted to non-sensitive synthetic data. Paid access still requires [PR04 review](SECURITY.md). No candidate transmission or live expenditure is authorized.
+
+Infrastructure, storage and compilation expenditure remain separate from the ₹1,500 monthly AI limit. Minimize recurring cost. No paid infrastructure is authorized. Record evidence against the [release conditions](ROADMAP.md) before selecting hosts or deploying.
 
 ## Deferred until justified by measurements
 

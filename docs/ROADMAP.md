@@ -7,7 +7,7 @@ Build for personal use with the [accepted modular architecture](ARCHITECTURE.md)
 | Stage | Demonstration | Gate |
 | --- | --- | --- |
 | 1. Requirements | Review scope and exclusions | [Design](../DESIGN.md) recorded |
-| 2. Architecture | Trace [Python and Redis](EXAMPLE.md), review the sample export plan and record architecture, business, cost and privacy decisions | RB-201 and RB-202A through RB-202C documented. Complete RB-202D before closing RB-202 |
+| 2. Architecture | Trace [Python and Redis](EXAMPLE.md), review the sample export plan and record architecture, business, cost and privacy decisions | RB-201 and RB-202 policy review complete. Require [RB-203 through RB-206](TASKS.md) technical contracts and readiness evidence before RB-301 |
 | 3. Foundation | Start Next.js and one FastAPI backend, save a synthetic project, reload and attempt cross-account access | [R1](PRD.md) passes. Record identity, synthetic response and preliminary hosting checks |
 | 4. Master profile | Render a controlled sample early, then import, correct and reuse a linked project | R2 passes. Record extraction, link, compiler and one-page checks |
 | 5. Job analysis | Identify mandatory, preferred and unclear text with quotes | R3 passes. Test malformed structured analysis and simulated usage |
@@ -45,9 +45,21 @@ Use the [25 synthetic cases](TESTING.md) and [monitoring plan](AI_PIPELINE.md). 
 | 5–7 · Conditional evaluation | After separate authorization, compare predicted bounds with provider usage reports for synthetic inputs | Confirm request correlation, chargeable failures, duplicate notices, late outcomes and price coverage. Escalate missing evidence before adoption |
 | 4–7, repeat at 10 | Measure submission to preview under normal and burst workloads | Separate simulated and observed timings, active p95, wall time, clarification, queue delays, failure and rejection rates. Assess the 90-second target and ₹2.40 average independently |
 
+## Privacy and infrastructure experiments
+
+Plan these checks in RB-203–RB-206 and execute them with synthetic fixtures when the corresponding capability exists. Keep deployment and external access separately authorized.
+
+| When | Experiment | Evidence required before real data |
+| --- | --- | --- |
+| Stage 3 | Exercise two identities, expired sessions, private grants, role policies and conflicting saves | Direct and indirect denials, grant expiry, rejection of stale writes and safe recovery |
+| Stages 3–4 | Evaluate [hosting candidates](TECH_STACK.md) and run isolated processing trials | Verified region, transfers, quotas, costs, worker duration, compiler isolation, resource bounds and cleanup after interruption |
+| Stage 4 | Simulate upload expiry, shared evidence erasure, account closure and failed cleanup | Time-stamped synthetic inventories across records, private objects and derivatives, no residual access |
+| Stages 4–7 | Race withdrawal and deletion with dispatch and late results. Test embedded instructions and residual identity in every operation | No unauthorized transmission, no stale writes, conservative usage reconciliation and sanitized telemetry |
+| Before any real input | Conduct isolated backup restoration and incident exercises | Provider evidence for backup locations and expiration, replay of pending deletions, no resurrected access, remediation and repeat checks |
+
 ## Conditions for moving beyond fixtures
 
-- Resolve processing permissions, retention, deletion, provider handling and hosting constraints before real-data processing. Verify [privacy safeguards](SECURITY.md) and deletion with synthetic records first.
+- Require [PR01–PR16 validation](SECURITY.md), [P01–P35 evidence](TESTING.md), applicable privacy and legal review, verified provider configuration and handling, consent, redaction, retention and explicit operational authorization before any real candidate processing. Keep real inputs disabled if evidence is missing.
 - No external model call is authorized by this roadmap. A separately authorized, synthetic-only Gemini evaluation needs privacy and spend controls first. Require evidence of quality, privacy, cost and feasibility before adopting live processing.
 - Require compiler and deployment compatibility evidence before production approval. Hosting selection and infrastructure budget remain open. Prefer free tiers without assuming availability.
 - Keep job tracking, repository imports and mock interviews outside V1. See [deferred technologies](TECH_STACK.md) for exclusions from initial engineering.

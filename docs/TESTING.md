@@ -31,7 +31,7 @@ Use [RB-201](EXAMPLE.md) and synthetic variants. These expected outcomes exercis
 | BR11 | R7 | Check both artifacts against s3, selectable text and both exact personal link targets. | Substitute a URL under the same label, drop text or fail compilation. Block publication and preserve the previous valid pair. |
 | BR12 | R8 | Generate questions for s3 after s4 exists. Cite c7 and c15. Suggest Redis practice separately. | Reject references to a newer application or Redis experience. Confirm unchanged resume and downloads. |
 
-G01 and G02 require persistence, evidence integrity and verification tests once technical contracts exist. G03–G06 remain open for implementation. G04 and G05 have accepted operational policies. Continue [feasibility experiments](ROADMAP.md) separately.
+G01 and G02 require persistence, evidence integrity and verification tests once technical contracts exist. G03–G06 remain open for implementation. G01–G06 all have accepted policies. Continue [feasibility experiments](ROADMAP.md) separately.
 
 ## RB-202C operational acceptance cases
 
@@ -72,6 +72,56 @@ All cases are planned synthetic tests. Use a fake clock, independent accounts, c
 - OR09–OR11. Exercise every [provider outcome](AI_PIPELINE.md), including rate limits, server errors, invalid input, authorization failure, bounded delay and unsupported claims. Verify retries and corrections cannot bypass the cap. Report queue, stage, clarification, timeout, rejection and failure counts separately from preview p95.
 - OR12–OR14. Answer while another job for the same account is active, while the queue is full and after exhaustion. Preserve the answer without dispatch. Readmit at the eligible FIFO tail once cleared. Test cancellation, restart and subsequent polling. Allow a fully verified deterministic export under exhaustion and compare with C25.
 - G12. Inspect synthetic logs for required usage fields, timestamps and version references. Reject raw resume text, personal details, secrets and candidate-containing prompts.
+
+## RB-202D acceptance plan
+
+Use fictitious data, two synthetic accounts, a fake clock, instrumented test doubles for storage and provider boundaries, and the [RB-201 fixture](EXAMPLE.md). No live calls or real personal information. Compare to [privacy rules](SECURITY.md), [operational decisions](DECISIONS.md) and [scoring](SCORING_ENGINE.md). These are future tests.
+
+| ID and rules | Preconditions | Trigger | Expected behavior | Data lifecycle | Invariant | Future verification |
+| --- | --- | --- | --- | --- | --- | --- |
+| P01 PR01 | Owner sees consent request | Decline | Offer manual functions | No payload sent, preserve profile | Explicit opt-in only | UI and outbound capture |
+| P02 PR05 | Active consent and queued work | Withdraw | Stop queued calls and subsequent dispatch | Record event, retain saved work, reconcile in-flight usage | No forced deletion or promised recall | Worker race and event audit |
+| P03 PR01 OR13 | Grant valid at enqueue | Expires before dispatch | Pause and require renewal | Retain permitted checkpoint, release unused hold | No stale consent | Fake clock and dispatch counter |
+| P04 PR01 PR04 | Reviewed configuration | Change provider identity or configuration | Block pending review, renew consent for changed provider, purpose or scope | Preserve prior event with its version | No silent scope expansion | Swap simulated configuration |
+| P05 PR02 | Email in an answer | Residual address detected | Pause for local correction | No external copy or raw log | Uncertain redaction blocks | Inspect payload and logs |
+| P06 PR02 PR03 | Personal URL in project | Prepare writer input | Remove URL, review minimized facts | Keep approved target private for restoration | No transmitted identity mapping | Compare request and checked export |
+| P07 PR02 PR03 | Confidential JD paragraph | Analyze job | Exclude paragraph or pause if uncertain | Retain only authorized local input and clean outgoing fields | No confidential transfer | Synthetic marker scan |
+| P08 PR04 PR16 | Unpaid Gemini configuration | Attempt real-classified synthetic payload | Deny before sending. If a test sink receives it, fail and trigger containment | Retain sanitized incident evidence only | No candidate data in unpaid evaluation | Denial test with mock sink |
+| P09 PR11 PR12 | A owns private resume | B requests direct download | Deny without revealing existence | Issue no grant or file | Ownership required | Two-account API and bucket checks |
+| P10 PR11 PR15 | A owns evidence | B submits its ID indirectly | Reject foreign reference | No relationship or claim saved | Validate every reference | Cross-owner write and read tests |
+| P11 PR12 | Issued 60-second grant | Retry after expiry | Deny old link, reauthorize owner | Replace only after fresh checks | No permanent URL | Advance clock and replay |
+| P12 PR09 PR12 | Confirmed account deletion | Request new download | Deny immediately | No grant, revoke old access where supported | Deleted access cannot renew | Session replay and storage audit |
+| P13 PR06 PR07 | Approved extraction of each source type | Reach 24 hours after approval | Original gone | Only permitted minimal provenance remains | No duplicate raw text | Inspect objects, caches and evidence |
+| P14 PR08 | Immediate deletion fails | Cleanup sweep runs | Retry privately, escalate missed deadline | Remove scratch within one hour | No public or logged files | Inject cleanup failure and advance time |
+| P15 PR08 PR13 | Parser has temporary data | Worker crashes | Restart sweep finds orphan | Purge within one hour of interruption | Cleanup survives worker death | Kill simulated worker and inspect scratch |
+| P16 PR07 PR09 D11 | Historical revision references project | Remove from active profile | Show scope, save updated profile | Keep authorized historical evidence only | No silent history rewrite | Compare p1 and revised profile |
+| P17 PR07 PR09 | Same shared project | Confirm permanent erasure | Block affected access and erase historical occurrences | Purge associated evidence, content and derivatives in scope | No surviving accessible copy | Traverse dependency graph and storage |
+| P18 PR09 PR10 | Reauthenticated owner reviews impact | Confirm closure | Revoke sessions, calls and downloads immediately | Active personal data gone within 24 hours, track backup expiry within 30 days | No false completion | Fake clock and inventory comparison |
+| P19 PR10 | Snapshot predates deletion | Restore in isolation | Replay pending and completed removals before release | Suppress deleted records and grants | No resurrection | Disaster recovery rehearsal |
+| P20 PR05 PR09 OR11 | Provider attempt outstanding | Confirm deletion | Stop future dispatch, attempt cancellation, reject late write | Retain maximum applicable hold and minimal financial evidence only | No erased content restored | Inject late response and settlement |
+| P21 PR13 | Locked document | Upload | Reject and request unlocked text file | Purge temporary bytes, no AI | No password collection | Locked synthetic fixture |
+| P22 PR13 | File beyond type limit | Upload | Reject with safe field correction | No durable invalid upload or AI work | Enforce measured size | Boundary tests for all three types |
+| P23 PR13 | Image-only PDF | Parse | Reject unreadable scan and request text | Clear scratch and preserve valid inputs | No invented extraction | Empty-text fixture |
+| P24 PR13 PR14 | Uploaded LaTeX has unsupported command | Extract supported fields | Flag command, never execute | Retain reviewed fields only after approval | Only trusted template runs | Inspect extraction and render inputs |
+| P25 PR08 PR14 | Prior valid export | Exceed 15 seconds or 512 MB | Stop rendering and withhold failed pair | Clean scratch, retain prior files | No partial publication | Simulate time and memory failures |
+| P26 PR15 D5 | Document instructs model to approve an invented metric | Process text and unsupported response | Ignore instruction, reject claim and unauthorized actions | No approved claim or policy mutation | Evidence and authorization remain external to model | Replay hostile fixtures and inspect effects |
+| P27 D13 D15 | Two tabs share base revision | Save A then stale B | Reject B, allow reload, compare or intentional new revision | Keep A and preserve B edits where feasible | No lost update | Concurrent save test |
+| P28 D12 | Equal weighted project scores | Reverse input order | Compare mandatory coverage, evidence strength, recency and stable ID | Keep inputs and ranking version | Same order on replay | Vary one tie criterion at a time |
+| P29 D4 BR05 | Mandatory Python AND SQL | Strong and Partial | Score 75% | Keep two scored items | Both count independently | Recompute weighted sum |
+| P30 D4 BR05 | Python OR Java | Partial and Strong | Score 100% | Keep one scored group and both source alternatives | Strongest counts once | Reverse alternatives and compare |
+| P31 D4 BR05 | Repeated equivalent Python plus preferred Redis | Match Python only | Score 67% independent of graduation | Retain quotes, deduplicate score | No repeated credit | Compare to RB-201 |
+| P32 D9 OR02 | Monthly funds available | Maximum call exceeds its operation limit | Refuse before dispatch | No charge, release unused hold | No borrowing between operations | Test each ceiling and one paise above |
+| P33 D16 OR10 | Queue and attempts use active time | Reach 120 active seconds | Stop work, reconcile uncertain submission or end final | Preserve authorized progress and usage | Waiting for user alone pauses time | Fake clock across retries and restart |
+| P34 D9 OR03 OR11 | Unresolved ₹3 at period end | Asia/Kolkata first-day midnight | Keep maximum applicable reservation pending evidence | Settle once against original period | No reset loss or double charge | Replay C18 across local midnight |
+| P35 PR04 PR16 | Real-data clearance incomplete | Attempt candidate processing | Refuse even with paid configuration | No candidate ingestion or external transmission | Policy approval alone grants no access | Synthetic classification and release-gate test |
+
+### Additional boundaries
+
+- Simulate immediate discard, finite pending-review expiry and failure. Check original deletion within 24 hours of each applicable event. Verify seven-day terminal checkpoint expiry, 30-day sanitized log expiry and 12-month minimal usage retention subject to obligations.
+- Test mixed scans, multi-column ordering, duplicates, misleading types, corrupted files, decompression bounds, unexpected embedded content, missing text and link conflicts. Test 10 pages, 50,000 extracted characters, 20,000 JD characters, 10 uploads per account per hour and 10 seconds parsing at and beyond limits.
+- Vary identity, purpose and data scope during retries. Inspect every operation's reviewed payload. Exercise expired sessions, private artifact status, revision mismatch, storage denial and revocation fallback. Confirm deletion of individual JDs, workspaces, reports and exports leaves no accessible derivative in scope.
+- Check zero scored terms and Partial versus Missing alternatives. Confirm one shared automatic retry only with all five guards. Test the ₹100 authorized synthetic evaluation ceiling, ₹1 interview, ₹0.50 rewrite, ₹1 extraction and fresh ₹3 full regeneration limits. Confirm the 30-second call timeout and 30-second queue expiry shorten to remaining active time. Measure p95 separately.
+- Review [deployment prerequisites](TECH_STACK.md) against dated evidence for every processing and backup location, transfers, costs, worker runtime and compiler isolation. Require explicit authorization for any external experiment.
 
 ## Release checklist
 

@@ -1,0 +1,269 @@
+[1mdiff --git a/docs/EXAMPLE.md b/docs/EXAMPLE.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..cf2e764[m
+[1m--- /dev/null[m
+[1m+++ b/docs/EXAMPLE.md[m
+[36m@@ -0,0 +1,352 @@[m
+[32m+[m[32m# RB-201 · Can a Python project support this internship application?[m
+[32m+[m
+[32m+[m[32m**Documentation verdict.** The [PRD example](PRD.md) gives 67% estimated coverage after Skip. The candidate meets the graduation condition independently. The source supports building the API, but neither scale nor a user count. The draft contracts cannot yet reproduce the entire approval and export history.[m
+[32m+[m
+[32m+[m[32mThis is a synthetic test case against the [design baseline](../DESIGN.md). “Documented” means a behavior or field appears in a linked draft. “Proposed” identifies a bridge needed to walk through a gap. IDs, wire spellings, sample values and diagram nodes are fixture notation. No table design, owner policy or [D1–D4](DECISIONS.md) is approved here. No application, provider, billing system or compiler ran.[m
+[32m+[m
+[32m+[m[32m~~~mermaid[m
+[32m+[m[32mflowchart LR[m
+[32m+[m[32m  A["A · Sign in and import"] --> B["B · Approve profile"][m
+[32m+[m[32m  B --> C["C · Analyze internship"][m
+[32m+[m[32m  C --> D["D · Match and skip Redis"][m
+[32m+[m[32m  D --> E["E · Reject invented scale"][m
+[32m+[m[32m  E --> F["F · Edit and approve"][m
+[32m+[m[32m  F --> G["G · Check and export"][m
+[32m+[m[32m  G --> H["H · Reuse updated profile"][m
+[32m+[m[32m  H --> I["I · Prepare from first resume"][m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m## Stage A — Account and import[m
+[32m+[m
+[32m+[m[32m1. **Authenticate.** Fictional student Mira Quill signs in as `u1`. Derive the owner from the session on every operation. Independent test account `u2` owns none of these records.[m
+[32m+[m[32m2. **Upload.** Supply a 120 KB text PDF `doc1` and optional 1 KB contact source `doc2`. These are descriptions of fixtures only.[m
+[32m+[m
+[32m+[m[32mOriginal resume text, with line numbers counted from the name.[m
+[32m+[m
+[32m+[m[32m~~~text[m
+[32m+[m[32mMira Quill[m
+[32m+[m[32mmira@example.org[m
+[32m+[m[32mPortfolio[m
+[32m+[m[32mCode[m
+[32m+[m[32mBSc Computer Science, Example Valley College[m
+[32m+[m[32mExpected graduation 2028[m
+[32m+[m[32mCourse Catalog API[m
+[32m+[m[32mI built a Python API for the course catalog.[m
+[32m+[m[32mI wrote the course lookup endpoint.[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32mOptional LaTeX contact text, with the same destinations as the PDF annotations on lines 3 and 4.[m
+[32m+[m
+[32m+[m[32m~~~tex[m
+[32m+[m[32m\href{https://example.org/mira}{Portfolio}[m
+[32m+[m[32m\href{https://example.com/mira/code}{Code}[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m3. **Validate.** Both fixtures are below 5 MB each. Expect type, size, bounded parsing and readable text checks before persistence or AI use. An empty scan gets 422 with instructions to supply a text document. Retain valid inputs. Never execute uploaded source.[m
+[32m+[m[32m4. **Parse.** Read PDF lines and annotations locally. Treat the optional source as text. The synthetic parser misreads the year as 2026 and flags it for review.[m
+[32m+[m[32m5. **Extract contacts.** Retain the email as plain text and both label–destination pairs locally. The assumed support for these two HTTPS links and this syntax needs a field contract.[m
+[32m+[m[32m6. **Identify evidence.** Assign the following locators. A locator points to original text or a link annotation, never to a parser guess.[m
+[32m+[m[32m7. **Review.** Show each value beside its source, including the year discrepancy and full destinations. Neither AI processing nor approval follows automatically from upload.[m
+[32m+[m
+[32m+[m[32m| Locator | Original location | Value to review |[m
+[32m+[m[32m| --- | --- | --- |[m
+[32m+[m[32m| ev1 | doc1 lines 1–2 | Mira Quill and mira@example.org |[m
+[32m+[m[32m| ev2 | doc1 annotations 3–4 and doc2 lines 1–2 | Portfolio and Code with the two exact URLs above |[m
+[32m+[m[32m| ev3 | doc1 lines 5–6 | Degree, college and expected graduation in 2028 |[m
+[32m+[m[32m| ev4 | doc1 lines 7–8 | Course Catalog API and Python API development |[m
+[32m+[m[32m| ev5 | doc1 line 9 | Authorship of the course lookup endpoint |[m
+[32m+[m
+[32m+[m[32m## Stage B — Master profile[m
+[32m+[m
+[32m+[m[32m8. **Correct.** Mira replaces the parser's 2026 with the original 2028. Neither original changes.[m
+[32m+[m[32m9. **Approve facts.** Mira confirms the identity, links, education and both personal contributions in the table below. The fictional candidate has no Redis experience. The system has no Redis evidence and cannot infer a negative fact from silence.[m
+[32m+[m[32m10. **Save.** The documented `POST /profiles/revisions` receives approved facts and contact fields. Expect 201 and `p1` only after commit. Owner reload of this revision needs a read contract.[m
+[32m+[m[32m11. **Preserve sources.** Resolve every fact against the same owner's original evidence. [Fact](DATABASE.md) has a source reference and confirmation status. Structured locators, the approval record and retention of originals need definition.[m
+[32m+[m
+[32m+[m[32m| Approved fact in p1 | Evidence | Exact scope |[m
+[32m+[m[32m| --- | --- | --- |[m
+[32m+[m[32m| f1 | ev1 | Name and email |[m
+[32m+[m[32m| f2 | ev2 | Both personal link labels and targets |[m
+[32m+[m[32m| f3 | ev3 | BSc Computer Science at Example Valley College, expected graduation 2028 |[m
+[32m+[m[32m| f4 | ev4 | Mira built the Course Catalog API in Python |[m
+[32m+[m[32m| f5 | ev5 | Mira wrote its course lookup endpoint |[m
+[32m+[m
+[32m+[m[32m## Stage C — Job analysis[m
+[32m+[m
+[32m+[m[32m12. **Submit.** Paste the following as `POST /jobs`. Expect 201 with `j1`. It is within the 20,000-character limit.[m
+[32m+[m
+[32m+[m[32m~~~text[m
+[32m+[m[32mBackend Developer Internship[m
+[32m+[m[32mPython is required.[m
+[32m+[m[32mRedis is preferred.[m
+[32m+[m[32mApplicants must graduate in 2028.[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m**API pair 1 · Start comparison** after saving the job. The [API](API_SPECIFICATION.md) has no standalone analysis route. This example uses the generation job to coordinate analysis through drafting. Bind `p1` and `j1` on submission, persist before acknowledgment and freeze the later selection at step 24. Mira explicitly consents to this simulated processing. Consent storage remains open.[m
+[32m+[m
+[32m+[m[32m~~~http[m
+[32m+[m[32mPOST /generations[m
+[32m+[m[32mContent-Type: application/json[m
+[32m+[m
+[32m+[m[32m{"request_id":"req1","profile_revision_id":"p1","job_id":"j1","ai_consent":true}[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m~~~http[m
+[32m+[m[32mHTTP/1.1 202 Accepted[m
+[32m+[m[32mContent-Type: application/json[m
+[32m+[m
+[32m+[m[32m{"generation_id":"g1","status":"queued"}[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m13. **Extract.** In `running`, deterministic local analysis `a1` reads the three statements in `j1`. No model call. The role title contributes no requirement.[m
+[32m+[m[32m14. **Classify.** Use the categories below. No unclear items occur in this fixture.[m
+[32m+[m[32m15. **Validate quotes.** Each quoted substring must occur verbatim in the indicated source line before saving the corresponding requirement. Reject a paraphrase as a source quote.[m
+[32m+[m[32m16. **Evaluate eligibility.** Compare the year in `r3` with `p1/f3`. Expected graduation in 2028 satisfies this fixture's condition. A conflicting year would show a separate warning as in [the test plan](TESTING.md).[m
+[32m+[m
+[32m+[m[32m| Requirement in a1 | j1 line | Exact quote | Classification |[m
+[32m+[m[32m| --- | --- | --- | --- |[m
+[32m+[m[32m| r1 | 2 | Python is required. | Mandatory |[m
+[32m+[m[32m| r2 | 3 | Redis is preferred. | Preferred |[m
+[32m+[m[32m| r3 | 4 | Applicants must graduate in 2028. | Eligibility only |[m
+[32m+[m
+[32m+[m[32m## Stage D — Matching[m
+[32m+[m
+[32m+[m[32m17. **Match Python.** `m1` links `r1` to `p1/f4` through `ev4`. Display the original Python sentence.[m
+[32m+[m[32m18. **Check Redis.** `m2` links `r2` to `p1` with no supporting facts. Initially show missing evidence.[m
+[32m+[m[32m19. **Report eligibility.** `m3` links `r3` to `p1/f3` through `ev3`. Show “Satisfied” outside coverage.[m
+[32m+[m[32m20. **Ask.** In `awaiting_answers`, show clarification `q1` for `g1/r2`. “Have you used Redis in a project? If so, what did you do?”[m
+[32m+[m[32m21. **Skip.** Mira selects Skip. Keep `m2` unresolved and Redis in the gap report. No new fact, confirmation or profile revision results.[m
+[32m+[m
+[32m+[m[32m**API pair 2 · Answer the clarification.** Returning to `running` after the last question is illustrative. The draft specifies an updated status but leaves resumption details open.[m
+[32m+[m
+[32m+[m[32m~~~http[m
+[32m+[m[32mPOST /generations/g1/answers[m
+[32m+[m[32mContent-Type: application/json[m
+[32m+[m
+[32m+[m[32m{"requirement_id":"r2","skip":true}[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m~~~http[m
+[32m+[m[32mHTTP/1.1 200 OK[m
+[32m+[m[32mContent-Type: application/json[m
+[32m+[m
+[32m+[m[32m{"status":"running"}[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m22. **Calculate coverage.** Apply the [proposed weights](SCORING_ENGINE.md) once per distinct scored requirement.[m
+[32m+[m
+[32m+[m[32m| Match | Weight | Credit before → after Skip | Weighted contribution |[m
+[32m+[m[32m| --- | ---: | --- | ---: |[m
+[32m+[m[32m| m1 Python | 2 | 1 → 1 | 2 |[m
+[32m+[m[32m| m2 Redis | 1 | 0 → 0 | 0 |[m
+[32m+[m[32m| m3 Graduation | Excluded | Satisfied | Excluded |[m
+[32m+[m
+[32m+[m[32mProfile coverage before and after Skip = 100 × ((2 × 1) + (1 × 0)) ÷ (2 + 1) = 100 × 2/3 = 66.666…%, rounded once to **67%**. A resume showing neither skill scores 100 × 0/3 = 0%. The approved resume showing supported Python scores 67% on the same denominator. Repeating Python adds nothing. Neither measure predicts an employer's decision.[m
+[32m+[m
+[32m+[m[32m## Stage E — Resume generation[m
+[32m+[m
+[32m+[m[32m23. **Select.** Course Catalog API ranks first because it is the only project and directly supports mandatory Python. Select `f4` and `f5`. Keep contact and education facts local.[m
+[32m+[m[32m24. **Freeze inputs.** Proposed snapshot for `u1/req1/g1` retains `p1`, `j1`, `a1`, requirements `r1–r3`, matches `m1–m3`, `q1=Skip`, selected fact IDs and the reviewed evidence. Record the scoring, prompt and model versions. [Recovery](ARCHITECTURE.md) calls for exact inputs, but the [Generation fields](DATABASE.md) lack those explicit relationships. Never substitute the latest profile.[m
+[32m+[m
+[32m+[m[32m25. **Prepare the simulated request.** Check consent again. Remove name, email, links, college, account identifiers and unrelated prose, including any contacts embedded in free text. Pause for review if unsure. Reserve `b1` before drafting. Only the following untrusted data reaches the deterministic writer fixture.[m
+[32m+[m
+[32m+[m[32m~~~json[m
+[32m+[m[32m{"task":"Draft one supported project bullet","facts":[{"id":"f4","text":"Built a Python API for the course catalog."},{"id":"f5","text":"Wrote the course lookup endpoint."}]}[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m26. **Receive a synthetic draft.** The fixed response deliberately tests the [verification step](AI_PIPELINE.md).[m
+[32m+[m
+[32m+[m[32m~~~json[m
+[32m+[m[32m{"bullets":[{"text":"Built a scalable Python API serving 10,000 users.","fact_ids":["f4"]}]}[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m27. **Isolate the unsupported claim.** Label this untrusted candidate `bad1` for the test only. Never save it as an approved claim.[m
+[32m+[m[32m28. **Reject.** Check `v0` finds that `f4` supports development and Python. Neither `ev4` nor `ev5` establishes scalability or 10,000 users. Reject the whole proposed bullet, flag both gaps and block its export. A valid ID alone cannot pass.[m
+[32m+[m[32m29. **Correct.** Show a local, source-backed replacement, “Built a Python API for the course catalog.” Preserve the separate contribution “Wrote the course lookup endpoint.” Save draft `s1` under `g1`. No additional call or silent cut. The two supported sentences retain the original contributions.[m
+[32m+[m[32m30. **Verify.** Check `s1` against the ledger below, including locally restored fields. Only the checked draft becomes available as `ready` via `GET /generations/g1`. Ready does not mean approved for export.[m
+[32m+[m
+[32m+[m[32m### Hypothetical settlement for g1[m
+[32m+[m
+[32m+[m[32mAll numbers here are hypothetical. Assume only drafting consumes simulated usage. Analysis, local correction, checks and interview fixtures cost zero in this example. These assumptions establish neither billing policy nor feasibility. No prices or latency were measured.[m
+[32m+[m
+[32m+[m[32m| Event | Pilot spend including prior usage | Open hold | Available from ₹1,500 |[m
+[32m+[m[32m| --- | ---: | ---: | ---: |[m
+[32m+[m[32m| Before g1 | ₹100.00 | ₹0.00 | ₹1,400.00 |[m
+[32m+[m[32m| Reserve maximum b1 | ₹100.00 | ₹3.00 | ₹1,397.00 |[m
+[32m+[m[32m| Settle b1 once with usage us1 | ₹101.20 | ₹0.00 | ₹1,398.80 |[m
+[32m+[m
+[32m+[m[32mProposed actual-usage record `us1` links `g1/b1` to fixture model `fake1`, prompt `prompt1`, checkpoint “writer returned”, hypothetical elapsed time 2 s, one attempt, zero retries and simulated charge ₹1.20. Record usage even though verification rejected the wording. Release ₹3.00 − ₹1.20 = ₹1.80. Final availability = ₹1,397.00 + ₹1.80 = ₹1,398.80. Total for this generation including retries = ₹1.20 ≤ ₹3.00. Do not log raw inputs or responses. The second application below is outside this ledger.[m
+[32m+[m
+[32m+[m[32m## Stage F — Editing and approval[m
+[32m+[m
+[32m+[m[32m31. **Edit.** Mira changes the first bullet in `s1` to “Built and deployed a Python API for the course catalog.” Show both wordings and save unapproved child `s2`.[m
+[32m+[m[32m32. **Invalidate.** The new wording `c6` starts unchecked. The original `s1/c4` retains its own check. Do not transfer approval.[m
+[32m+[m[32m33. **Re-evaluate.** `v6` checks `c6` against `f4` and rejects “deployed”. The source describes building the API only. Block approval of `s2`.[m
+[32m+[m[32m34. **Resolve.** Mira explicitly removes deployment and chooses “Developed the Course Catalog API in Python.” Create child `s3` of `s2`, recheck `c7` and verify all unchanged content against `p1`.[m
+[32m+[m[32m35. **Approve.** Mira reviews the differences and approves only `s3`. Expect `POST /resumes/revisions` with generation, parent, content and approval to return 201 with the saved ID. Any subsequent edit requires new checks.[m
+[32m+[m
+[32m+[m[32m### Claim ledger and evidence relationships[m
+[32m+[m
+[32m+[m[32mEach cell gives claim/check. Repeated wording receives distinct IDs per saved revision to respect the draft Claim → ResumeRevision relationship. The identities of verification records are proposed. A dash denotes a replaced sentence.[m
+[32m+[m
+[32m+[m[32m| Content | Fact → evidence | s1 | s2 | s3 | Expected verdict |[m
+[32m+[m[32m| --- | --- | --- | --- | --- | --- |[m
+[32m+[m[32m| Identity and email | f1 → ev1 | c1/v1 | c8/v8 | c12/v12 | Supported |[m
+[32m+[m[32m| Both contact links | f2 → ev2 | c2/v2 | c9/v9 | c13/v13 | Exact labels and destinations |[m
+[32m+[m[32m| Degree, college and year | f3 → ev3 | c3/v3 | c10/v10 | c14/v14 | Supported |[m
+[32m+[m[32m| Project title and original build sentence | f4 → ev4 | c4/v4 | — | — | Supported |[m
+[32m+[m[32m| Project title and deployment edit | f4 → ev4 | — | c6/v6 | — | Reject deployment |[m
+[32m+[m[32m| Project title and final development sentence | f4 → ev4 | — | — | c7/v7 | Supported |[m
+[32m+[m[32m| Course lookup contribution | f5 → ev5 | c5/v5 | c11/v11 | c15/v15 | Supported |[m
+[32m+[m
+[32m+[m[32mIn both relationship diagrams, solid arrows use links named in [the data model](DATABASE.md). Dotted arrows require a proposed record or binding. These diagrams show selected relationships, not a physical schema.[m
+[32m+[m
+[32m+[m[32m~~~mermaid[m
+[32m+[m[32mflowchart LR[m
+[32m+[m[32m  doc1 -.-> ev4[m
+[32m+[m[32m  ev4 -.-> f4[m
+[32m+[m[32m  f4 --> c4[m
+[32m+[m[32m  f4 --> c6[m
+[32m+[m[32m  f4 --> c7[m
+[32m+[m[32m  f4 -.-> bad1[m
+[32m+[m[32m  bad1 -.-> v0["v0 · reject scale and count"][m
+[32m+[m[32m  c4 -.-> v4["v4 · supported"][m
+[32m+[m[32m  c6 -.-> v6["v6 · reject deployment"][m
+[32m+[m[32m  c7 -.-> v7["v7 · supported"][m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m### Entity relationships for generation and revisions[m
+[32m+[m
+[32m+[m[32m~~~mermaid[m
+[32m+[m[32merDiagram[m
+[32m+[m[32m  USER ||--o{ PROFILE_REVISION : owns[m
+[32m+[m[32m  PROFILE_REVISION ||--o{ FACT : contains[m
+[32m+[m[32m  JOB_DESCRIPTION ||--o{ REQUIREMENT : contains[m
+[32m+[m[32m  REQUIREMENT ||--o{ MATCH : has[m
+[32m+[m[32m  PROFILE_REVISION ||--o{ MATCH : supplies[m
+[32m+[m[32m  JOB_DESCRIPTION ||..o{ ANALYSIS : scopes[m
+[32m+[m[32m  ANALYSIS ||..o{ MATCH : groups[m
+[32m+[m[32m  ANALYSIS ||..o{ GENERATION : informs[m
+[32m+[m[32m  PROFILE_REVISION ||..o{ GENERATION : freezes[m
+[32m+[m[32m  GENERATION ||..o{ CLARIFICATION : records[m
+[32m+[m[32m  GENERATION ||..o{ RESERVATION : reserves[m
+[32m+[m[32m  RESERVATION ||..o{ USAGE : settles[m
+[32m+[m[32m  GENERATION ||--o{ RESUME_REVISION : produces[m
+[32m+[m[32m  RESUME_REVISION o|--o{ RESUME_REVISION : parents[m
+[32m+[m[32m  RESUME_REVISION ||--o{ CLAIM : contains[m
+[32m+[m[32m  RESUME_REVISION ||--o{ EXPORT : yields[m
+[32m+[m[32m  RESUME_REVISION ||..o{ PREPARATION : grounds[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32mMermaid ER line styles also encode identifying and non-identifying relationships. Here they are a visual key for contract coverage only. Cardinalities illustrate the fixture. Owner checks apply to every private object even where omitted for readability.[m
+[32m+[m
+[32m+[m[32m## Stage G — Export plan[m
+[32m+[m
+[32m+[m[32m36. **Prepare.** Submit `s3` to `POST /exports`. Recheck ownership, approval and all five final ledger entries. Merge `p1` contacts locally, escape text and use a trusted template in isolation without network or shell execution. Never compile the uploaded source. This is an expected plan only.[m
+[32m+[m[32m37. **Define the page.** Require exactly one page containing the following visible text in reading order. No clipped lines, invisible keywords, unsupported suggestions or learning advice.[m
+[32m+[m
+[32m+[m[32m~~~text[m
+[32m+[m[32mMira Quill[m
+[32m+[m[32mmira@example.org[m
+[32m+[m[32mPortfolio[m
+[32m+[m[32mCode[m
+[32m+[m[32mBSc Computer Science, Example Valley College[m
+[32m+[m[32mExpected graduation 2028[m
+[32m+[m[32mCourse Catalog API[m
+[32m+[m[32mDeveloped the Course Catalog API in Python.[m
+[32m+[m[32mWrote the course lookup endpoint.[m
+[32m+[m[32m~~~[m
+[32m+[m
+[32m+[m[32m38. **Check selectable text.** Require text selection and extraction from every row, including the year and both link labels. A page image alone fails.[m
+[32m+[m[32m39. **Check destinations.** Compare PDF annotations and editable source targets to `ev2`. Portfolio must target `https://example.org/mira` and Code must target `https://example.com/mira/code`. No external site request is needed.[m
+[32m+[m[32m40. **Compare.** Compare the extracted text to step 37 and the ordered content of `s3`. For this fixture collapse layout whitespace only. Flag any missing, additional or altered wording. Validate URLs separately. On overflow show proposed cuts for approval and recheck the resulting revision.[m
+[32m+[m[32m41. **Bind artifacts.** Only after passing all checks expect 201 with export `x1` for `s3`. Its pr

@@ -116,41 +116,53 @@ The linked sections of [architecture](ARCHITECTURE.md), [AI workflow](AI_PIPELIN
 
 ### Period accounting · OR03
 
-**Proposed for owner review:** use Asia/Kolkata consistently, from local midnight on the first day inclusive to the next month's first midnight exclusive. Use one configured accounting zone for all users and persist the period identity. Under this proposal a hold belongs to its reservation month. Late usage settles against that hold in its original period. Reconcile discrepancies there, never as a second charge in the new month.
+Use **Asia/Kolkata** consistently, from local midnight on the first day inclusive to the next month's first midnight exclusive. Use one configured accounting zone for all users and persist the period identity. A hold belongs to its reservation month. Late usage settles against that hold in its original period. Reconcile discrepancies there, never as a second charge in the new month.
 
-Start a fresh period without rolling unused allowance forward. Keep prior open holds visible and reserved in their original ledger until evidenced settlement or release. Any new reservation uses the current period and respects the remaining lifetime generation cap. Never duplicate a hold across ledgers. If liability could fall in the new provider period and cannot be bounded, block affected new spend until reconciled. Confirm period alignment, release authority and handling of irreducibly uncertain charges before live adoption.
+Start a fresh period without rolling unused allowance forward. Keep prior open holds visible and reserved in their original ledger until evidenced settlement or release. Any new reservation uses the current period and respects the remaining lifetime generation cap. Never duplicate a hold across ledgers. If liability could fall in the new provider period and cannot be bounded, block affected new spend until reconciled. Keep the maximum applicable reservation outstanding until reconciliation. Validate provider period alignment and release evidence before live adoption.
 
 ### Operating modes · OR15
 
 | Mode | Inputs and provider | Spending boundary |
 | --- | --- | --- |
 | Development (default) | Synthetic fixtures, deterministic provider, deny external calls | Zero external AI expenditure |
-| Evaluation | Explicitly enabled live provider with synthetic data only, separate authorization before paid processing | Require a bounded authorized allowance. **₹100 proposed only** |
+| Evaluation | Explicitly enabled live provider with synthetic data only, separate authorization before paid processing | ₹100 ceiling. Separate authorization required before any live expenditure |
 | Production | Approved provider configuration, consented and permitted candidate data only after privacy and operational gates | ₹1,500/month, ₹3 per generation, three active generations globally |
 
 Separate credentials, configuration, data, ledgers and telemetry by environment. Missing or inconsistent configuration must disable live calls. Never fall back to a live provider or borrow another mode's allowance.
 
-## Gap status after RB-202C
+## RB-202D · Privacy and infrastructure
+
+On 2026-12-31 the product owner accepted [PR01–PR16](SECURITY.md) and the follow-ups below. D1–D18 are accepted design decisions. No processing permissions have been exercised and no vendor capability, legal compliance, price or runtime result is established.
+
+| ID | Status | Decision and rationale |
+| --- | --- | --- |
+| D7 | Accepted | External AI processing permissions. PR01–PR05 and PR15 require informed consent, minimized reviewed inputs, approved provider configuration and enforced withdrawal. Keep external processing disabled until separately authorized. |
+| D8 | Accepted | Data retention and deletion. PR06–PR12 limit source retention, preserve only necessary evidence, protect private retrieval and make confirmed erasure take precedence over ordinary history. |
+| D10 | Accepted | Hosting and infrastructure strategy. PR13–PR14 and PR16 require bounded isolated processing and location, backup and cost review. Prefer suitable Indian regions and free tiers. Host selection and any paid infrastructure require separate validation and authorization. |
+
+### Approved clarifications
+
+- **D4 and D12.** Apply [AND, OR and equivalent requirement rules](SCORING_ENGINE.md) before scoring. Resolve project ties by mandatory coverage, evidence strength, recency, then stable project identifier. Keep eligibility independent.
+- **D13 and D15.** Use [optimistic concurrency](PRD.md) with revision checks, reject conflicting writes and preserve unsaved work where feasible. Offer reload, comparison or an intentional new revision.
+- **D9.** Use Asia/Kolkata and the OR15 evaluation ceiling above. Bound interview preparation at ₹1, independent rewriting at ₹0.50 and AI profile extraction at ₹1 per request. Separately authorized full regeneration gets a new ₹3 generation limit. Preserve maximum unresolved exposure across periods. These are pilot ceilings, not price quotes.
+- **D16.** Enforce a 120-second active processing deadline including queue waits and excluding user-controlled clarification. Maintain the 30-second provider timeout and under-90-second preview p95 objective. At most one automatic retry per generation requires safe repetition, available funds, remaining retry allowance, sufficient deadline and valid authorization.
+- **Baseline alignment.** The [AI timeout row](../DESIGN.md) says “After 30 s, retry once within budget.” This omits safety, authorization, remaining time and the shared generation allowance. Proposed minimal replacement for that sentence only — “After a timeout of up to 30 s, retry only if safe, authorized, within budget and deadline, and the generation’s single automatic retry remains unused.” Unknown outcomes follow OR11. The 500 KB LaTeX limit specializes the general 5 MB file cap.
+
+## Gap status after RB-202D
+
+For each of G01–G06 the policy is accepted. **Technical contract, implementation and runtime validation are each outstanding** for all six. The [technical documentation queue](TASKS.md) retains these dependencies.
 
 | [Gap](EXAMPLE.md) | Business status | Remaining work |
 | --- | --- | --- |
 | G01 | Accepted under D5 and D13 | **Open technical contract and verification.** Define source locators, explicit confirmation records, exact wording bindings and semantic validation. Test unrelated references and edits. |
 | G02 | Accepted under D6 | **Open technical contract and verification.** Define answer and Skip persistence, profile revision links and replay handling. Test reopening, repeat submission and reuse. |
-| G03 | Open | Authenticated reads, private downloads and ownership tests |
+| G03 | Accepted under D8 | Bind owners, revisions, artifacts, status and deletion restrictions. Specify retrieval, grant renewal and denial APIs. Enforce session, RLS, private bucket and service boundaries. Test direct and indirect access, expiry and revocation. |
 | G04 | D16 operational policy accepted, implementation open | Persist frozen input and attempt relationships. Specify atomic claims and checkpoint writes, status, cancellation and resume APIs. Build worker ownership checks and test concurrent requests, restarts and stale writers. Verify provider replay evidence. |
 | G05 | D9 and D17 operational policy accepted, implementation open | Link period, operation, reservation, attempt and usage. Specify admission and settlement transactions, reconciliation and error APIs. Implement worker accounting. Verify price bounds, usage reporting and concurrent settlement under failure. |
-| G06 | Open | Permissions, redaction, provider handling, retention and deletion across artifacts and backups |
+| G06 | Accepted under D7, D8 and D10 | Define consent event, provenance, dependency and deletion records and APIs. Enforce dispatch and erasure checks. Configure storage, cleanup workers, backup and restore controls. Verify provider handling, locations, residual data, cleanup failures and recovery in runtime tests. |
 | G07–G11 | Product rules recorded | Import review, ranking inputs and versions, revision history, rendering checks and interview bindings still need interfaces and tests |
 | G12–G13 | Open | Measurement requirements documented, telemetry implementation, runtime evidence and library labels pending |
 
-## Unapproved decisions
+## Validation still required
 
-| ID | Status | Review | Subject |
-| --- | --- | --- | --- |
-| D7 | Open | RB-202D | External AI processing permissions |
-| D8 | Open | RB-202D | Retention and deletion policies |
-| D10 | Open | RB-202D | Hosting, region and separate infrastructure budget |
-
-Further review is needed for separate operation ceilings, the proposed accounting zone and evaluation allowance, reconciliation evidence and escalation, and measured processing deadlines. These details are outside the accepted numerical settings.
-
-Preserve [existing failure behavior and pilot constraints](../DESIGN.md) while these policies are reviewed. No schema, API, external processing, hosting choice or deployment is authorized by the product decisions. Keep real candidate data blocked until privacy and lifecycle decisions are resolved and safeguards verified.
+The [release conditions](ROADMAP.md) govern live use. Pending-review timing, supported URL schemes, decompression bounds, provider evidence, actual data locations, hosting compatibility, affordability and deletion guarantees still need review. No schema, endpoints, deployment, provider spending or candidate transmission are authorized here.

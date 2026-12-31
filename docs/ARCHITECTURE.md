@@ -112,6 +112,12 @@ flowchart TD
   G -->|Committed| I[Acknowledge one job and reservation]
 ~~~
 
+### Processing clock and authorization
+
+Count active elapsed time from submission across all queue waits, attempts, delays, recovery and restarts. Pause only for user-controlled clarification. Persist elapsed time and the waiting interval so a new lease or retry cannot reset the 120-second deadline. Queue expiry is 30 seconds per admission or the remaining active deadline, whichever comes first. Each provider request gets at most 30 seconds and no more than remaining time. The under-90-second preview p95 includes queue time and is a performance objective.
+
+At the active deadline stop execution and invalidate outstanding ownership. End as FAILED_FINAL when no further processing time remains and exposure is known. Use RECONCILIATION_REQUIRED for uncertain submissions and settle separately without automatic replay. Do not resume expired work on a late response. Preserve authorized drafts and prior exports. Apply [OR09–OR11](AI_PIPELINE.md) before every retry.
+
 ### Generation lifecycle
 
 The following internal states are separate from financial status, resume approval and export checks. The [draft API](API_SPECIFICATION.md) needs a mapping for these states. A refusal before admission has no job state. RUNNING and VERIFYING consume active slots, including retry delays. QUEUED consumes a waiting place. All other states release processing capacity.
@@ -122,10 +128,13 @@ stateDiagram-v2
   [*] --> RUNNING
   QUEUED --> RUNNING : eligible claim
   QUEUED --> FAILED_RETRYABLE : queue timeout
+  QUEUED --> FAILED_FINAL : active deadline
   QUEUED --> CANCELLED
   RUNNING --> WAITING_FOR_USER
   WAITING_FOR_USER --> QUEUED : readmitted
   WAITING_FOR_USER --> RUNNING : slot available
+  WAITING_FOR_USER --> FAILED_FINAL : deadline after answer
+  FAILED_RETRYABLE --> FAILED_FINAL : active deadline
   WAITING_FOR_USER --> CANCELLED : cancel or expire
   RUNNING --> VERIFYING
   VERIFYING --> RUNNING : authorized correction
@@ -220,7 +229,7 @@ flowchart TD
   G -->|No| I[Keep terminal state or fail safely]
 ~~~
 
-For an interrupted active job enter RECONCILIATION_REQUIRED. A billing-only discrepancy after completion leaves the terminal job intact. Quarantine late responses, validate ownership, versions and evidence, and never apply stale output directly. A matched response may support a recovered checkpoint under current ownership. Repeat only with proof that repetition is safe. When individual charges cannot be identified, retain maximum plausible exposure against the hold. Provider request identifiers, usage granularity, notification deduplication, reconciliation deadlines and any manual release or write-off policy require feasibility evidence or owner review.
+For an interrupted active job enter RECONCILIATION_REQUIRED. A billing-only discrepancy after completion leaves the terminal job intact. Quarantine late responses, validate ownership, versions and evidence, and never apply stale output directly. A matched response may support a recovered checkpoint under current ownership. Repeat only with proof that repetition is safe. When individual charges cannot be identified, retain the maximum applicable reservation until reconciliation. Provider request identifiers, usage granularity, notification deduplication, reconciliation deadlines and any manual release or write-off policy require feasibility evidence or owner review.
 
 ## Authentication and ownership
 
@@ -237,6 +246,99 @@ flowchart LR
 ~~~
 
 The [draft API](API_SPECIFICATION.md) defines missing-session and inaccessible-object responses. Repeat authorization on reads, changes, exports and downloads. Test with two synthetic accounts, including indirect references and database access paths. Session transport, private retrieval and delivery contracts remain G03.
+
+## Privacy boundaries and lifecycle
+
+[PR01–PR16](SECURITY.md) govern all diagrams below. External processing paths are conditional. The worker runs under least privilege. Isolated parsing stays within the application boundary. No external provider can access private storage or authorize an application action.
+
+### Candidate data processing
+
+~~~mermaid
+flowchart TD
+  A[Authenticated owner upload] --> B[Bounded private validation and local parsing]
+  B -->|Invalid| C[Safe error and scratch cleanup]
+  B -->|Valid| D[Separate identity and professional fields]
+  D --> E[Owner reviews conflicts and evidence]
+  E --> F[Approved profile revision and minimal evidence]
+  F --> G[Private application and resume revisions]
+  G --> H[Isolated rendering and checked private artifacts]
+  E --> I[Schedule original and pending data cleanup]
+~~~
+
+### Consent and withdrawal
+
+~~~mermaid
+flowchart TD
+  A[Review provider, purpose and payload] --> B{Explicit scoped consent?}
+  B -->|No| C[Manual and deterministic functions]
+  B -->|Yes| D[Record timestamp, version and owner]
+  D --> E{Still valid at dispatch?}
+  E -->|Changed or expired| A
+  E -->|Yes| F[Permit only reviewed operation after other gates]
+  D --> G[Record withdrawal]
+  G --> H[Stop queued work and block later calls]
+  H --> I[Restrict in-flight results and reconcile]
+  H --> C
+~~~
+
+Serialize consent and deletion changes with the final dispatch permission check. Revalidate scope after waiting, on retries and immediately before transmission. A stale queued grant is insufficient. Once sent, a request may be impossible to recall. Attempt supported cancellation and retain only authorized results and necessary financial evidence.
+
+### External AI redaction
+
+~~~mermaid
+flowchart TD
+  A[Original document] --> B[Local extraction]
+  B --> C[Separate personal information]
+  C --> D[Minimize and substitute scoped placeholders]
+  D --> E{Redaction validated?}
+  E -->|Uncertain| P[Pause for review]
+  E -->|Yes| F{Current consent and provider gates valid?}
+  F -->|No| P
+  F -->|Yes| G[Approved AI provider]
+  G --> H{Structure, evidence and ownership valid?}
+  H -->|No| X[Reject and flag unsupported content]
+  H -->|Yes| I[Restore approved personal information locally]
+  C --> J[Private identity mapping]
+  J --> I
+~~~
+
+The mapping is an input to restoration only after response validation. Never transmit the mapping. Recheck account and deletion status before persisting any result.
+
+### Private document retrieval
+
+~~~mermaid
+flowchart TD
+  A[Browser requests revision or artifact] --> B{Valid session?}
+  B -->|No| C[Require sign-in]
+  B -->|Yes| D{Owner, parent links, status and deletion checks pass?}
+  D -->|No| E[Deny without disclosing existence]
+  D -->|Yes| F[Backend authorizes private storage read]
+  F --> G[Authenticated stream or short-lived grant]
+  G -->|Expired| B
+  G -->|Authorized| H[Deliver exact permitted artifact]
+~~~
+
+Validate every indirect reference, including evidence and report links. Apply applicable RLS and private bucket controls in addition to backend checks. Enforce the PR12 60-second target and PR09 revocation rules. A browser key or cached grant cannot establish authorization for a fresh request.
+
+### Account deletion and recovery
+
+~~~mermaid
+flowchart TD
+  A[Request and reauthenticate] --> B[Show dependency and retention impact]
+  B --> C{Explicit confirmation?}
+  C -->|No| D[No deletion]
+  C -->|Yes| E[Revoke sessions, downloads and AI access]
+  E --> F[Cancel jobs and invalidate workers]
+  F --> G[Erase active data and derivatives]
+  G -->|Failure| H[Keep blocked, retry and escalate]
+  H --> G
+  G -->|Checked| I[Track backup expiry and record evidence]
+  I --> J[Replay deletion register on isolated restore]
+  J --> K[Verify before restoring access]
+  F --> L[Reconcile minimal financial references separately]
+~~~
+
+Coordinate cleanup through durable PostgreSQL work records and the existing worker. Persist due times and dependency scope separately from temporary files. Enforce deletion status on reads, writes, recovery and dispatch. Sweep originals, scratch files, checkpoints, expired logs and private objects across restarts. Make retries idempotent and verify absence across stores before recording completion. Keep deletion markers available outside restored snapshots. No late worker may recreate deleted data. Exact records, schedules and provider integrations remain technical work.
 
 ## Controlled PDF rendering
 
@@ -262,4 +364,4 @@ Use approved contacts and supported preferences from the frozen inputs. Compare 
 
 A signed-in user saves and reloads one synthetic project. A second account cannot read it or its artifacts. Render one controlled one-page sample before introducing live AI. See [stage gates](ROADMAP.md).
 
-The [gap register](EXAMPLE.md) remains the reference for G01–G13. In particular, the [business rules](PRD.md) for G01–G02 and operational policies for G04–G05 are accepted. Their implementation, private access (G03) and privacy and deletion (G06) remain open. See [decision follow-up](DECISIONS.md) for review ownership. No real candidate data until privacy decisions and controls are complete.
+The [gap register](EXAMPLE.md) remains the reference for G01–G13. In particular, G01–G06 have accepted policies. Their data and API contracts, implementation and runtime evidence remain outstanding. See [decision follow-up](DECISIONS.md) for review ownership. Real data remains disabled pending all release gates.

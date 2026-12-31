@@ -37,3 +37,20 @@ Use [generation states](ARCHITECTURE.md) for progress. Retry is an activity with
 | Pending financial reconciliation | Some allowance is reserved until prior usage is confirmed. | Check again later. Keep working manually. |
 | Temporary processing restriction | AI processing is temporarily unavailable. | Keep edits, use local extraction and scoring, or return later. |
 | Verification unavailable | This change still needs verification. | Review evidence or revise the claim. Block a new export until all [checks](PRD.md) pass. |
+
+## Privacy and recovery interactions
+
+Use [PR01–PR16](SECURITY.md) for scope and timing. Do not put sensitive payloads in error messages or analytics.
+
+| Interaction | Display and action |
+| --- | --- |
+| Consent and transmission review | Name the provider and purpose. Show the actual minimized fields and excluded categories. Offer correction, explicit opt-in or manual use. Require a fresh choice when scope changes. |
+| Uncertain redaction | Pause sending. Highlight the local field and allow removal or correction, then repeat checks. No “send anyway” shortcut. |
+| Withdrawal | Explain that future calls stop, already sent information may not be recallable and saved work remains. Keep account deletion separate. |
+| Expired private access | Offer a newly authorized download. Never reuse an expired grant or expose another owner's file details. |
+| Upload rejected | Explain the field, applicable limit or supported replacement. Keep other valid inputs. Show pending review expiry and flag incomplete text and competing link targets. |
+| Session expired | Hide private content, request sign-in and recover unsaved work where feasible only for the same owner. Never display another account's draft. |
+| Concurrent edit | Mark the local form unsaved. Show the latest saved revision and local differences. Offer reload, compare or intentionally save a new revision after review. Warn before discarding edits. |
+| Remove versus erase | Show exact dependencies. Explain whether historical revisions retain the information. Offer explicit confirmation for permanent erasure. |
+| Account closure | Reauthenticate before displaying impact. Show stopped access, affected records, local-copy limits and separate active and backup deadlines. Provide cancel and explicit confirmation actions. |
+| Cleanup progress and failure | Distinguish requested, access blocked, active removal, backup expiry pending and completion. Provide privacy-safe status or recovery guidance without restoring a revoked session. Keep failed steps pending for retry and escalation. |

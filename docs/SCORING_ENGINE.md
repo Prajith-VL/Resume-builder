@@ -20,6 +20,10 @@ Calculate **100 × sum(weight × credit) / sum(weight)**. Round once to the near
 - **Eligibility** compares separately quoted conditions with confirmed facts. Show satisfied conditions, conflicts and unknowns independently. A conflict cannot change either percentage. Missing evidence cannot establish eligibility.
 - Report parsing checks as pass or fail and readability issues as editing suggestions outside coverage.
 
+### Compound and repeated requirements
+
+Split AND into independently scored requirements with the applicable priority. Count an OR group once at the strongest qualifying alternative's credit. Deduplicate equivalent requirements before totaling weights, even across repeated sentences. Do not add a second contribution for equivalent wording. Keep eligibility conditions outside these groups. Preserve source quotes and flag ambiguous interpretations for review.
+
 ### Worked cases
 
 | Case | Calculation | Expected result |
@@ -29,6 +33,10 @@ Calculate **100 × sum(weight × credit) / sum(weight)**. Round once to the near
 | Python Partial, Redis Strong | 100 × (2 × 0.5 + 1 × 1) / 3 | 67%, different evidence |
 | Python Partial, Redis Unknown | 100 × (2 × 0.5 + 1 × 0) / 3 | 33% |
 | Draft omits both skills | 100 × 0 / 3 | 0% resume coverage, original profile remains 67% |
+| Mandatory Python AND SQL, Strong and Partial | 100 × (2 × 1 + 2 × 0.5) / 4 | 75% |
+| Mandatory Python OR Java, Partial and Strong | 100 × (2 × max(0.5, 1)) / 2 | 100%, one group |
+| Preferred Redis OR Memcached, Partial and Missing | 100 × (1 × max(0.5, 0)) / 1 | 50% |
+| Python mandatory twice plus equivalent wording, Redis preferred Missing | 100 × (2 × 1 + 1 × 0) / 3 | 67%, one Python contribution |
 | Graduation year only | No scored denominator | Insufficient information, still report eligibility |
 
 For the original case, adding the verified Python bullet restores resume coverage to 67%. A repeated Python bullet adds nothing. Changing the candidate's expected graduation from 2028 to 2027 changes the eligibility result alone.
@@ -48,5 +56,11 @@ Use these **accepted initial V1 weights** to explain which projects best support
 | **Total** | **100%** | Separate from requirement coverage |
 
 For an arithmetic check only, take comparable factor values of 1, 1, 0.5, 0, 1 and 0.5 in table order. The weighted result is 35 + 25 + 7.5 + 0 + 10 + 2.5 = **80 out of 100**. These illustrative inputs do not define a rating rubric or a selection threshold.
+
+### Ranking ties
+
+For equal weighted totals compare mandatory requirement coverage first, then supporting evidence strength, then recency, then stable project identifier. Prefer higher coverage, stronger evidence and more recent work. Use a consistent identifier order as the final deterministic fallback.
+
+For example, two projects score 80. Covering two mandatory items beats one regardless of date. With coverage tied, stronger support wins. With support also tied, the more recent project wins. If all three comparisons tie, an illustrative ascending identifier order places project A01 ahead of A02 even if the input order reverses. The evidence-strength rubric and identifier ordering convention need technical specification.
 
 Explain the contribution of each factor with evidence. Ranking cannot validate a claim, change eligibility or add coverage on its own. Evaluate future changes against synthetic cases and version the weights so earlier selections remain explainable. G08 still needs reproducible factor inputs, requirement equivalence tests and version bindings. See the [decision log](DECISIONS.md) and [verification plan](TESTING.md).
