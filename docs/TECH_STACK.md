@@ -1,14 +1,64 @@
-# Candidate technology choices
+# V1 technology stack
 
-These are proposals based on the developer’s existing experience. No dependencies are installed.
+The [owner decisions](DECISIONS.md) select the tools below. Stages refer to the [roadmap](ROADMAP.md) and indicate earliest intended use. Dependencies are functional prerequisites, not a package manifest. Introduce each tool only when its feature needs it. Pin versions during setup and document tested commands in [README](../README.md). No installation or feasibility result is implied.
 
-| Need | First choice | Check before adoption |
-| --- | --- | --- |
-| Web editor | Next.js with TypeScript | Test form recovery, keyboard use and preview layout |
-| API and parsing | FastAPI with Pydantic | Validate malformed uploads and structured model output |
-| Identity, database and private objects | Supabase Auth, PostgreSQL and Storage | Demonstrate owner isolation for rows and files |
-| AI | Gemini behind a small provider interface | Check privacy terms, response quality and cost on synthetic inputs |
-| PDF | Controlled LaTeX template and isolated compiler | Confirm supported fonts, URL preservation and offline compilation |
-| Verification | Pytest and Playwright | Exercise both service rules and the signed-in journey |
+## Accepted choices
 
-Defer a dedicated queue service, vector database and multiple providers until measurements justify them. Pin actual versions during setup and record tested commands in README.
+| Technology | Responsibility and rationale | Stage | Depends on | Limit or check |
+| --- | --- | --- | --- | --- |
+| Next.js | Deliver the editor and route between views in one frontend | 3 | Browser and API boundary | Check session transitions and unsaved edits |
+| TypeScript | Type editor state and API-facing values to catch mismatches early | 3 | Frontend tooling | Runtime input still needs validation |
+| Tailwind CSS | Keep responsive spacing and layout consistent | 3 | Frontend styles | Check narrow layouts and zoom |
+| shadcn/ui | Reuse accessible interaction patterns for dialogs and forms | 3 | Next.js, Tailwind CSS | Verify keyboard focus after customization |
+| Lucide React | Give recurring actions consistent icons | 3 | React UI in Next.js | Pair icons with accessible labels |
+| React Hook Form | Track corrections and unsaved form state | 3 | React UI | Test failed saves and retry |
+| Zod | Validate client inputs for immediate field feedback | 3 | Form field definitions | Check parity with server validation |
+| TanStack Query | Coordinate server reads and refresh saved revisions | 3 | Authenticated API | Check account changes and stale revisions |
+| Python | Share one language across processing and backend rules | 3 | Backend runtime | Measure resource use on large inputs |
+| FastAPI | Expose one authenticated API for all modules | 3 | Python | Request lifetime cannot guarantee job recovery |
+| Pydantic | Validate input and structured response shapes consistently | 3 | Python and agreed contracts | Valid structure cannot establish factual support |
+| SQLAlchemy | Centralize PostgreSQL access and transaction boundaries | 3 | Python and database connection | Test rollback and owner context across requests |
+| Alembic | Track database changes reproducibly | 3 | SQLAlchemy and reviewed schema | Test upgrades on synthetic data before rollout |
+| Supabase PostgreSQL | Persist private records and durable job state transactionally | 3 | Database access configuration | Test concurrent saves, duplicate requests and recovery |
+| Supabase Auth | Supply session identity through a managed service | 3 | Auth configuration and frontend | Verify server validation, expiration and sign-out |
+| Supabase Storage | Keep imports and exports in private objects | 4 | Owner identity and access policies | Test denied downloads and orphan cleanup |
+| PostgreSQL Row-Level Security (RLS) | Reinforce owner isolation where applicable | 3 | Verified database roles and owner context | Test actual access paths with two owners. Keep API checks |
+| Deterministic synthetic provider | Replay success and failure cases without sending data externally | 3 | Small provider interface and fixtures | Cannot measure Gemini quality, latency or cost |
+| Pytest | Exercise backend rules with repeatable fixtures | 3 | Python | Include failure cases and integration checks |
+| Playwright | Verify signed-in journeys across browser screens | 3 | Running frontend and API | Browser checks alone cannot prove storage isolation |
+| GitHub Actions | Repeat checks on reviewed changes | 3 | GitHub and test commands | Check runner limits and exclude private artifacts |
+| Docker | Reproduce runtime and processing environments | 3–4 | Local runtime and build inputs | Validate isolation and host compatibility separately |
+| GitHub | Track source and review history in one place | 2 | Git and repository access | Keep secrets, uploads and generated resumes out of Git |
+| Codex | Assist with documentation and scoped engineering work | 2 | [Repository instructions](../AGENTS.md) | Review diffs and independently verify checks |
+
+## Selected tools requiring feasibility validation
+
+Selection authorizes planning. The [experiments](ROADMAP.md) must establish suitability before relying on the corresponding capability.
+
+| Technology | Responsibility and rationale | Stage | Depends on | Limit or check |
+| --- | --- | --- | --- | --- |
+| PDF.js | Preview PDF pages in the browser for visual review | 4 | Authorized PDF bytes and frontend | Compare preview with actual selectable text and destinations |
+| pypdf | Extract text and inspect PDF links within Python | 4 | Bounded processing of text PDFs | Compare reading order, annotations and empty scans against fixtures |
+| python-docx | Read DOCX paragraphs and recover link information | 4 | Validated DOCX package and Python | Check split text runs and actual hyperlink targets |
+| Jinja2 | Populate the fixed template from approved fields | 4 | Python, trusted template and context-specific escaping | Verify special characters and URLs cannot become template instructions |
+| Controlled LaTeX template | Produce editable source and predictable one-page layout | 4 | Approved revision, links and Jinja2 | Check fonts, escaping, overflow and supported preferences |
+| Tectonic | Intended compiler for isolated PDF generation | 4 | Trusted source, local assets and compatible host | Prove offline compilation, resource limits and deployment feasibility |
+| Gemini API | First intended live writer through the same provider boundary | 5–7 evaluation, conditional | Owner authorization, privacy review, cost controls and structured validation | Check quality, pricing, redaction and operational fit before adoption. No live access approved here |
+
+## Unresolved deployment choices
+
+| Candidate | Intended role and reason to evaluate | Stage | Depends on | Check before selection |
+| --- | --- | --- | --- | --- |
+| Vercel | Frontend hosting candidate for Next.js | 3 assessment | Frontend build and API connectivity | Session flow, uploads, region and recurring cost |
+| Railway | Backend hosting candidate for a single packaged runtime | 3–4 assessment | FastAPI, database, storage and compiler assets | Job interruption, runtime limits, isolation, region and cost |
+| Render | Alternative backend candidate for the same runtime | 3–4 assessment | Same workload and dependencies as Railway | Compare restart behavior, offline rendering, region and cost on identical inputs |
+
+Free-tier-first is a preference. Provider pricing, processing settings, host selection and infrastructure budgets remain unverified and open.
+
+## Deferred until justified by measurements
+
+- Microservices, Kubernetes, Redis, Celery, dedicated queue infrastructure and distributed caching. Preserve durable execution, recovery and budget enforcement in the modular backend. Redis in the [internship example](EXAMPLE.md) is a job skill only.
+- Vector databases, LangChain, multiple AI providers and multi-agent AI workflows. Keep V1 to the simple interface and one intended external provider.
+- Subscription management and multiple resume templates. Personal use and one controlled template come first.
+
+Reconsider only with measured need and explicit scope review.

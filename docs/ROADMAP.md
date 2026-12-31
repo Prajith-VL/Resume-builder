@@ -1,18 +1,40 @@
 # Delivery roadmap
 
-Each stage ends with a demonstration. Track work in [Tasks](TASKS.md). Stages 3–4 include a small rendering experiment to expose layout risks before AI integration.
+Build for personal use with the [accepted modular architecture](ARCHITECTURE.md). Follow [task dependencies](TASKS.md). Keep [V1 scope and pilot limits](../DESIGN.md) unchanged. The stages below describe planned demonstrations. Acceptance of [D1–D4](DECISIONS.md) establishes direction only.
+
+## Stage gates
 
 | Stage | Demonstration | Gate |
 | --- | --- | --- |
-| 1. Requirements | Review existing scope | [Design](../DESIGN.md) recorded |
-| 2. Architecture | Trace Python and Redis through the contracts | Decide pilot stack and verify a sample export plan |
-| 3. Foundation | Sign in, save, reload and attempt cross-account access | R1 passes |
-| 4. Master profile | Import, correct and reuse a project with a link | R2 passes and a sample PDF preserves the link |
-| 5. Job analysis | Parse mandatory, preferred and ambiguous text | R3 passes |
-| 6. Matching | Explain coverage and skip a clarification | R4 passes |
-| 7. Generation | Produce a traceable draft and reject a fabricated metric | R5 passes |
-| 8. Studio | Edit, compare, restore and export | R6 and R7 pass |
-| 9. Preparation | Ask questions from a frozen resume version | R8 passes |
-| 10. Pilot | Repeat for a second job and run failure and load tests | [Release checklist](TESTING.md) has recorded results |
+| 1. Requirements | Review scope and exclusions | [Design](../DESIGN.md) recorded |
+| 2. Architecture | Trace [Python and Redis](EXAMPLE.md), review the sample export plan and record architecture, business, cost and privacy decisions | RB-201 and RB-202A documented. Complete RB-202B through RB-202D before closing RB-202 |
+| 3. Foundation | Start Next.js and one FastAPI backend, save a synthetic project, reload and attempt cross-account access | [R1](PRD.md) passes. Record identity, synthetic response and preliminary hosting checks |
+| 4. Master profile | Render a controlled sample early, then import, correct and reuse a linked project | R2 passes. Record extraction, link, compiler and one-page checks |
+| 5. Job analysis | Identify mandatory, preferred and unclear text with quotes | R3 passes. Test malformed structured analysis and simulated usage |
+| 6. Matching | Explain supported Python, skip Redis and show eligibility separately | R4 passes with 67% without a model call |
+| 7. Generation | Produce a traceable synthetic draft, reject invented metrics and recover interrupted work | R5 passes. Check duplicate requests, timeouts and simulated spending |
+| 8. Studio | Compare, edit, recheck, restore and export | R6 and R7 pass. Preserve prior valid exports on failure |
+| 9. Preparation | Ask questions from a frozen revision after a profile change | R8 passes. Keep practice advice separate |
+| 10. Pilot | Repeat for another job, exercise failure cases and measure pilot load | [Release checklist](TESTING.md) has recorded results, including operational and privacy evidence |
 
-Defer job tracking, repository imports and mock interviews. Revisit only when V1 has been evaluated.
+## Early feasibility experiments
+
+Use synthetic fixtures only. For each planned experiment record input, revision, environment, expected and observed results, limitations and the decision affected. No experiment is reported as run here.
+
+| When | Experiment | Evidence needed |
+| --- | --- | --- |
+| Stage 3 | Supabase Auth, PostgreSQL ownership and applicable RLS | A saves and reloads, B cannot read or modify even via a foreign reference. Repeat for private objects at stage 4 |
+| Stage 3 | Deterministic provider and structured validation | Accept a well-formed fixture, reject malformed output and show that a structurally valid invented metric still needs evidence checks |
+| Stages 3–4 | Hosting compatibility | Assess Vercel and compare Railway and Render against the same API and rendering needs. Check session handling, upload limits, interrupted work, offline assets, isolation, region and recurring costs. Record untested assumptions |
+| Stage 4, RB-401 | Trusted LaTeX via Jinja2 and intended Tectonic compiler | Test offline compilation, fonts and escaped fields in isolation. Require editable source and one selectable page. Force overflow and compile failure. Confirm no faulty publication |
+| Stage 4, RB-402 | PDF extraction using pypdf | Compare text, order and annotations with known input. Reject an empty scan before AI use |
+| Stage 4, RB-402 | DOCX extraction using python-docx | Check split text runs, paragraphs and link targets. Reject corrupt or oversized input |
+| Stage 4, RB-401 and RB-402 | Hyperlink preservation | Compare labels and exact targets from PDF, DOCX and optional LaTeX through approved profile to both exports. Flag conflicts and block missing links |
+| Stages 3–5, repeat at 7 | AI cost measurement | Replay [simulated usage](EXAMPLE.md), retries, duplicate reservations and exhaustion. Separate simulated spend from observed charges. Before live adoption compare authorized synthetic evaluation usage and actual pricing against both pilot caps |
+
+## Conditions for moving beyond fixtures
+
+- Resolve processing permissions, retention, deletion, provider handling and hosting constraints before real-data processing. Verify [privacy safeguards](SECURITY.md) and deletion with synthetic records first.
+- No external model call is authorized by this roadmap. A separately authorized, synthetic-only Gemini evaluation needs privacy and spend controls first. Require evidence of quality, privacy, cost and feasibility before adopting live processing.
+- Require compiler and deployment compatibility evidence before production approval. Hosting selection and infrastructure budget remain open. Prefer free tiers without assuming availability.
+- Keep job tracking, repository imports and mock interviews outside V1. See [deferred technologies](TECH_STACK.md) for exclusions from initial engineering.
