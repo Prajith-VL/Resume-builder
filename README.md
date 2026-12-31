@@ -4,14 +4,19 @@ Turn a student’s approved project history into a job-specific resume with trac
 
 **Status** — Planning kit for V1. There is no application, install command or runtime configuration yet. The pilot targets are unmeasured. No real candidate data is included.
 
+## Current decisions
+
+The owner accepted the modular architecture and [technology direction](docs/TECH_STACK.md) in RB-202A and the [twelve business rules](docs/PRD.md) in RB-202B. The [decision log](docs/DECISIONS.md) distinguishes accepted behavior from open policies and technical gaps.
+
+Resolve import conflicts before approving reusable facts. Preserve clarification answers, prior revisions and personal links. Explain project selection, recheck edits, ask before cutting content and export only verified one-page output with editable source. Ground interview questions in the selected version and keep practice advice separate.
+
+In the [synthetic walkthrough](docs/EXAMPLE.md), Python earns 2 of 3 points and skipped Redis stays unresolved. The [coverage estimate](docs/SCORING_ENGINE.md) is **67%**. Eligibility and project ranking are separate. The walkthrough records the earlier proposal state. Refer to the decision log for current approvals.
+
 ## Start a fresh Codex session
 
-1. Open the extracted resume-builder directory itself in VS Code. If you have an existing project, compare files before copying anything over.
-2. Read [the scope](DESIGN.md) and [the current task](docs/TASKS.md). Review proposed choices in [the decision log](docs/DECISIONS.md).
-3. For a new project, initialize Git and commit this baseline before changing it. Keep private files outside the repository.
-4. Paste the following request into Codex.
-
-> Read AGENTS.md, DESIGN.md and docs/TASKS.md. Work on RB-201 only. Trace the synthetic example through the proposed contracts. Update the planning documents where the example exposes a gap. Explain which choices still need my decision. Do not install dependencies or write application code. Report the checks you performed and the next task.
+1. Open the repository root. Read [instructions](AGENTS.md), [scope](DESIGN.md) and the [current task](docs/TASKS.md).
+2. Follow the requested task or the first Ready item. Check linked requirements, open decisions and [acceptance tests](docs/TESTING.md) before changes.
+3. Use synthetic fixtures only. Keep private files outside the repository. No external processing or deployment is approved by these product rules.
 
 ## Where to look
 
@@ -22,8 +27,8 @@ Turn a student’s approved project history into a job-specific resume with trac
 | How does data move? | [Architecture](docs/ARCHITECTURE.md) |
 | What should Codex do next? | [Instructions](AGENTS.md) · [Tasks](docs/TASKS.md) |
 | What comes later? | [Roadmap](docs/ROADMAP.md) |
-| What is proposed and why? | [Decisions](docs/DECISIONS.md) · [Stack](docs/TECH_STACK.md) |
+| Which choices are accepted or open? | [Decisions](docs/DECISIONS.md) · [Stack](docs/TECH_STACK.md) |
 | How do we implement each feature? | [Data](docs/DATABASE.md) · [API](docs/API_SPECIFICATION.md) · [AI](docs/AI_PIPELINE.md) · [Scoring](docs/SCORING_ENGINE.md) |
 | How do we check it? | [Interface](docs/DESIGN_SYSTEM.md) · [Privacy](docs/SECURITY.md) · [Tests](docs/TESTING.md) |
 
-Only DESIGN.md is the existing baseline. Other documents are working drafts. Add actual setup and test commands here when the first runnable feature lands.
+DESIGN.md owns scope and pilot limits. The PRD owns product behavior. Data, API and processing contracts still require implementation review and feasibility checks. Add actual setup and test commands here when the first runnable feature lands.

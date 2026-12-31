@@ -41,16 +41,48 @@ Preserve all [pilot targets and failure modes](../DESIGN.md). The proposed AI ce
 
 - **Context and choice.** Give mandatory requirements weight 2 and preferred requirements weight 1. Keep eligibility independent of coverage.
 - **Alternatives and reasoning.** Equal weighting obscures priority. Model-generated scores are harder to reproduce. Fixed weights make contributions explainable.
-- **Benefits and trade-offs.** Users can inspect the estimate, but it cannot predict employer decisions. Partial credit, detailed scoring and project ranking in the [scoring draft](SCORING_ENGINE.md) remain open.
+- **Benefits and trade-offs.** Users can inspect the estimate, but it cannot predict employer decisions. RB-202B extends D4 with [accepted match credits and independent eligibility](SCORING_ENGINE.md). D12 governs project ranking separately.
 - **Checks and reconsideration.** Reproduce [RB-201](EXAMPLE.md) without a model. Supported mandatory Python and missing preferred Redis give 100 × 2 / (2 + 1) ≈ **67%** after Skip. Changing graduation eligibility must leave coverage unchanged. Revisit if reviewed examples systematically misrepresent priority.
 
-## Open decisions and contracts
+## RB-202B · Accepted product decisions
 
-| Review | Outstanding work |
-| --- | --- |
-| [RB-202B](TASKS.md) | G01 evidence and factual confirmation, G02 clarification persistence, G07 import conflicts, G08 detailed scoring and ranking, G09 revisions and restoration, G10 overflow and export behavior |
-| RB-202C | G04 snapshot, replay, retry scope and recovery within the baseline failure rules, G05 billable stages, settlement and uncertain expenditure, G12 measurements |
-| RB-202D | G06 processing permissions, consent, redaction, provider settings, retention and deletion including derived files and backups. Confirm hosting constraints, region and separate infrastructure budget before live use |
-| Technical follow-up | G03 authenticated reads and downloads, G11 interview binding, G13 version labels. Review G03 with privacy and ownership requirements. No API or schema is finalized here |
+The product owner explicitly approved the twelve [V1 business rules](PRD.md) on 2026-12-31. The amendment supersedes earlier proposal labels for these rules only. [RB-201](EXAMPLE.md) remains a historical walkthrough. See [acceptance cases](TESTING.md) for expected results.
 
-Hosting selection is open pending compatibility and cost evidence. Do not process real candidate data until privacy and lifecycle decisions are resolved and applicable safeguards verified.
+| ID | Status | Decision and rationale | Rules |
+| --- | --- | --- | --- |
+| D5 | Accepted | Evidence and factual confirmation. Require support for each assertion so a valid source ID cannot legitimize invented details. | BR01 |
+| D6 | Accepted | Clarification persistence. Preserve answers and skipped questions in context, distinguish reusable approved facts and prevent Skip from creating evidence. | BR02 |
+| D11 | Accepted | Master profile management. Reuse approved revisions and resolve competing import values explicitly to protect earlier work. | BR03–BR04 |
+| D4 extension | Accepted | Detailed scoring and independent eligibility evaluation. Give Strong 1.0, Partial 0.5, Missing 0 and Unknown 0. Keep uncertainty visible. | BR05–BR06 |
+| D12 | Accepted | Intelligent project selection. Explain the six [initial V1 ranking weights](SCORING_ENGINE.md) with evidence and version future changes for reproducibility. | BR07 |
+| D13 | Accepted | Editing and unsupported claims. Invalidate and re-verify changed assertions to prevent stale approval. | BR08 |
+| D14 | Accepted | Single-page overflow handling. Preserve meaningful content until the user approves cuts. | BR09 |
+| D15 | Accepted | Revision restoration. Recover a previous version without losing subsequent work or changing its original evidence. | BR10 |
+| D2 export rules | Accepted | Verify the approved revision, text, links and one-page layout before releasing either artifact. Retain the previous valid export on failure. | BR11 |
+| D18 | Accepted | Interview preparation. Ground questions in the selected version and separate learning advice from experience. | BR12 |
+
+## Gap status after RB-202B
+
+| [Gap](EXAMPLE.md) | Business status | Remaining work |
+| --- | --- | --- |
+| G01 | Accepted under D5 and D13 | **Open technical contract and verification.** Define source locators, explicit confirmation records, exact wording bindings and semantic validation. Test unrelated references and edits. |
+| G02 | Accepted under D6 | **Open technical contract and verification.** Define answer and Skip persistence, profile revision links and replay handling. Test reopening, repeat submission and reuse. |
+| G03 | Open | Authenticated reads, private downloads and ownership tests |
+| G04 | Open | Exact inputs, idempotency, durable checkpoints, recovery and retry scope |
+| G05 | Open | Billable unit, reservation and usage settlement, uncertain charges and exhaustion |
+| G06 | Open | Permissions, redaction, provider handling, retention and deletion across artifacts and backups |
+| G07–G11 | Product rules recorded | Import review, ranking inputs and versions, revision history, rendering checks and interview bindings still need interfaces and tests |
+| G12–G13 | Open | Operational measurement fields and library labels |
+
+## Unapproved decisions
+
+| ID | Status | Review | Subject |
+| --- | --- | --- | --- |
+| D7 | Open | RB-202D | External AI processing permissions |
+| D8 | Open | RB-202D | Retention and deletion policies |
+| D9 | Open | RB-202C | AI generation accounting |
+| D10 | Open | RB-202D | Hosting, region and separate infrastructure budget |
+| D16 | Open | RB-202C | Recovery and retry behavior |
+| D17 | Open | RB-202C | Budget exhaustion behavior |
+
+Preserve [existing failure behavior and pilot constraints](../DESIGN.md) while these policies are reviewed. No schema, API, external processing, hosting choice or deployment is authorized by the product decisions. Keep real candidate data blocked until privacy and lifecycle decisions are resolved and safeguards verified.

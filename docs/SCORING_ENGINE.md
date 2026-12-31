@@ -1,11 +1,52 @@
-# Proposed scoring rules
+# Coverage and project ranking
 
-Measure evidence coverage and resume coverage separately. Neither predicts an employer’s ATS result.
+**Accepted for V1 under D4, D12 and the RB-202B owner amendment.** Coverage measures evidence for job requirements. Project ranking orders candidates for inclusion. Eligibility reports separate conditions. None predicts an employer's ATS result.
 
-- Deduplicate equivalent requirements. Assign mandatory items weight 2 and preferred items weight 1. Display ambiguous, optional and eligibility items separately.
-- Give supported items 1, partial items 0.5 and missing or unconfirmed items 0. Show unconfirmed separately from missing.
-- Score = 100 × sum(weight × credit) / sum(weight). Round once to the nearest whole percent. With zero eligible requirements show “Insufficient information”.
-- Profile coverage uses all approved facts. Resume coverage uses only supported information visible in that resume. Keep the same requirements and denominator when comparing versions.
-- Show eligibility conflicts independently. Report parsing checks as pass or fail and readability as specific editing suggestions.
+## Requirement coverage · R3–R5
 
-**Example.** Mandatory Python is supported and preferred Redis is unresolved. Profile coverage is 2/3, rounded to 67%. A draft omitting both has 0% resume coverage. Adding the supported Python bullet brings it to 67%. Repeating Python changes nothing.
+Use the job's exact wording to classify each distinct requirement. Deduplicate equivalent requirements. Mandatory items have weight **2** and preferred items **1**. Display ambiguous, optional and eligibility-only items separately and exclude them from both sums. An unknown match for a scored requirement stays in the denominator.
+
+| Match | Credit | Evidence shown to the user |
+| --- | ---: | --- |
+| Strong | 1.0 | Approved evidence supports the full requirement |
+| Partial | 0.5 | Evidence supports only part. Identify the supported portion and the remaining gap |
+| Missing | 0 | No supporting evidence found in the reviewed input |
+| Unknown | 0 | Unconfirmed or unresolved, including a skipped clarification |
+
+Calculate **100 × sum(weight × credit) / sum(weight)**. Round once to the nearest whole percent. If there are no scored requirements, display “Insufficient information”. Never award credit for repetition, recommendations or unsupported wording.
+
+- **Profile coverage** uses all approved facts in the selected profile revision.
+- **Resume coverage** uses only supported information visible in the selected resume revision. Keep the same requirements and denominator when comparing versions.
+- **Eligibility** compares separately quoted conditions with confirmed facts. Show satisfied conditions, conflicts and unknowns independently. A conflict cannot change either percentage. Missing evidence cannot establish eligibility.
+- Report parsing checks as pass or fail and readability issues as editing suggestions outside coverage.
+
+### Worked cases
+
+| Case | Calculation | Expected result |
+| --- | --- | --- |
+| [RB-201](EXAMPLE.md) Python Strong, Redis Missing | 100 × (2 × 1 + 1 × 0) / 3 | 67% |
+| Redis skipped, now Unknown | 100 × (2 × 1 + 1 × 0) / 3 | 67%, unresolved |
+| Python Partial, Redis Strong | 100 × (2 × 0.5 + 1 × 1) / 3 | 67%, different evidence |
+| Python Partial, Redis Unknown | 100 × (2 × 0.5 + 1 × 0) / 3 | 33% |
+| Draft omits both skills | 100 × 0 / 3 | 0% resume coverage, original profile remains 67% |
+| Graduation year only | No scored denominator | Insufficient information, still report eligibility |
+
+For the original case, adding the verified Python bullet restores resume coverage to 67%. A repeated Python bullet adds nothing. Changing the candidate's expected graduation from 2028 to 2027 changes the eligibility result alone.
+
+## Project ranking · D12
+
+Use these **accepted initial V1 weights** to explain which projects best support the job. Evaluate only documented or explicitly confirmed contributions. A missing outcome does not justify inventing a metric.
+
+| Factor | Weight | Evidence to examine |
+| --- | ---: | --- |
+| Technology relevance | 35% | Technologies used in the project that match the job |
+| Responsibility alignment | 25% | Work performed that relates to the role's duties |
+| Technical depth | 15% | Supported design or implementation detail |
+| Demonstrated outcomes | 10% | Documented results, including supported qualitative results |
+| Individual contribution | 10% | What the candidate personally did |
+| Recency | 5% | Confirmed project dates |
+| **Total** | **100%** | Separate from requirement coverage |
+
+For an arithmetic check only, take comparable factor values of 1, 1, 0.5, 0, 1 and 0.5 in table order. The weighted result is 35 + 25 + 7.5 + 0 + 10 + 2.5 = **80 out of 100**. These illustrative inputs do not define a rating rubric or a selection threshold.
+
+Explain the contribution of each factor with evidence. Ranking cannot validate a claim, change eligibility or add coverage on its own. Evaluate future changes against synthetic cases and version the weights so earlier selections remain explainable. G08 still needs reproducible factor inputs, requirement equivalence tests and version bindings. See the [decision log](DECISIONS.md) and [verification plan](TESTING.md).
