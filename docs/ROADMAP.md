@@ -7,7 +7,7 @@ Build for personal use with the [accepted modular architecture](ARCHITECTURE.md)
 | Stage | Demonstration | Gate |
 | --- | --- | --- |
 | 1. Requirements | Review scope and exclusions | [Design](../DESIGN.md) recorded |
-| 2. Architecture | Trace [Python and Redis](EXAMPLE.md), review the sample export plan and record architecture, business, cost and privacy decisions | RB-201 and RB-202A documented. Complete RB-202B through RB-202D before closing RB-202 |
+| 2. Architecture | Trace [Python and Redis](EXAMPLE.md), review the sample export plan and record architecture, business, cost and privacy decisions | RB-201 and RB-202A through RB-202C documented. Complete RB-202D before closing RB-202 |
 | 3. Foundation | Start Next.js and one FastAPI backend, save a synthetic project, reload and attempt cross-account access | [R1](PRD.md) passes. Record identity, synthetic response and preliminary hosting checks |
 | 4. Master profile | Render a controlled sample early, then import, correct and reuse a linked project | R2 passes. Record extraction, link, compiler and one-page checks |
 | 5. Job analysis | Identify mandatory, preferred and unclear text with quotes | R3 passes. Test malformed structured analysis and simulated usage |
@@ -31,6 +31,19 @@ Use synthetic fixtures only. For each planned experiment record input, revision,
 | Stage 4, RB-402 | DOCX extraction using python-docx | Check split text runs, paragraphs and link targets. Reject corrupt or oversized input |
 | Stage 4, RB-401 and RB-402 | Hyperlink preservation | Compare labels and exact targets from PDF, DOCX and optional LaTeX through approved profile to both exports. Flag conflicts and block missing links |
 | Stages 3–5, repeat at 7 | AI cost measurement | Replay [simulated usage](EXAMPLE.md), retries, duplicate reservations and exhaustion. Separate simulated spend from observed charges. Before live adoption compare authorized synthetic evaluation usage and actual pricing against both pilot caps |
+
+## Early operational experiments · RB-202C
+
+Use the [25 synthetic cases](TESTING.md) and [monitoring plan](AI_PIPELINE.md). These are scheduled checks, not reported measurements.
+
+| Stage | Experiment | Required evidence |
+| --- | --- | --- |
+| 3 · Before provider integration | Race duplicate submissions, different accounts competing for the last ₹3 and duplicate usage notices | One durable job per key, no negative availability, one posting per charge and rollback on failed commit |
+| 3–4 | Interrupt PostgreSQL-backed processing before and after simulated dispatch, restart workers and submit stale results | Recover checkpoints, reject stale writes, retain uncertain exposure and never issue an unsafe repeat |
+| 3–4 | Fill three active slots and seven waiting places, race clarification resumption and restart during queue wait | Account limits, FIFO admission, wait expiry, preserved original timestamps and released slots |
+| 3–5 | Simulate maximal token categories, exchange rates, pricing changes, failed attempts and usage arriving after reset | Exact upper bounds, conservative refusals, notification thresholds, reconciliation and application expenditure per completed generation |
+| 5–7 · Conditional evaluation | After separate authorization, compare predicted bounds with provider usage reports for synthetic inputs | Confirm request correlation, chargeable failures, duplicate notices, late outcomes and price coverage. Escalate missing evidence before adoption |
+| 4–7, repeat at 10 | Measure submission to preview under normal and burst workloads | Separate simulated and observed timings, active p95, wall time, clarification, queue delays, failure and rejection rates. Assess the 90-second target and ₹2.40 average independently |
 
 ## Conditions for moving beyond fixtures
 

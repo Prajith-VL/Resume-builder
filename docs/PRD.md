@@ -34,6 +34,16 @@ The [decision log](DECISIONS.md) records owner approval. These twelve rules defi
 | BR11 · Resume export | R7 | Export an approved revision as editable LaTeX and a one-page selectable PDF. Check claim support, compilation, intended text and actual hyperlink targets. On failure identify the issue, retain the draft and previous valid export, and withhold faulty output. |
 | BR12 · Interview preparation (D18) | R8 | Generate questions from the selected saved resume and its evidence. Offer practical learning actions for gaps separately. Never turn a recommendation into a claim or alter the export. |
 
+## Generation progress and recovery · R3–R8
+
+These [operational rules](DECISIONS.md) supplement the existing journey. The [interface states](DESIGN_SYSTEM.md) distinguish processing from approval and download availability.
+
+- **Submission and progress (OR04, OR06–OR07).** Acknowledge only saved work. Show queued, active and verification progress. A double-click, refresh or network retry returns the same job and result. Explain conflicting changes. Explicit regeneration starts a separate authorized operation.
+- **Interruption (OR08–OR11).** Reopen the same job after browser closure. Explain safe retries, blocked reconciliation and when recovery from a validated checkpoint is available. Preserve the original inputs, drafts and prior results. A late response must not overwrite reviewed work.
+- **Waiting and cancellation (OR12–OR13).** Show the question, answer and Skip options, 24-hour expiry and cancellation. Release processing capacity while waiting. Recheck capacity and budget on resumption. Explain queue refusal, expiry and per-account conflicts without losing valid input. Cancellation stops further work without promising a refund.
+- **Exhaustion (OR14).** Preserve authentication, profile and resume viewing, manual profile and resume editing, previous interview reports, approved downloads, local document extraction, deterministic scoring and deterministic verification. Preserve drafts and prior approved exports. Block new paid generation, regeneration, AI rewriting, AI-assisted extraction, AI interview preparation and AI-dependent verification when unaffordable.
+- **New exports under restriction (OR14).** Allow only if all approval, factual verification, layout, source, text and link checks can complete without unavailable AI. An edited claim needing AI remains unresolved. Show how to edit, remove or supply evidence without promising verification.
+
 ## Example that drives development
 
 A fictional student built a Python API. The job requires Python and prefers Redis. Their source contains no Redis work. Show the Python evidence, ask about Redis and allow Skip. The final bullet can mention Python. Redis stays in the gap report. Strong mandatory Python and Unknown preferred Redis give 67% coverage after Skip. Expected graduation in 2028 satisfies the separate 2028 condition. A later profile edit must leave the earlier PDF unchanged.

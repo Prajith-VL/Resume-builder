@@ -6,7 +6,7 @@ The product owner accepted D1–D4 and the [technology selections](TECH_STACK.md
 
 Build for personal use first. Keep owner isolation and reusable revisions suitable for a future SaaS without adding subscriptions or expanding [V1 scope](../DESIGN.md). Prefer free tiers and minimize recurring infrastructure costs. No host, free allowance, provider price or infrastructure budget is confirmed.
 
-Preserve all [pilot targets and failure modes](../DESIGN.md). The proposed AI ceilings of ₹3 per generation including retries and ₹1,500 per pilot month cover model expenditure only. Reserve before calls. Exhaustion must leave editing and saved exports available. Accounting rules remain open.
+Preserve all [pilot targets and failure modes](../DESIGN.md). The initial pilot AI ceilings of ₹3 per generation including retries and ₹1,500 per pilot month cover model expenditure only. Reserve before calls. Exhaustion must leave editing and saved exports available. RB-202C defines accounting below. Actual costs remain unmeasured.
 
 ## D1 — Modular monolith
 
@@ -61,18 +61,87 @@ The product owner explicitly approved the twelve [V1 business rules](PRD.md) on 
 | D2 export rules | Accepted | Verify the approved revision, text, links and one-page layout before releasing either artifact. Retain the previous valid export on failure. | BR11 |
 | D18 | Accepted | Interview preparation. Ground questions in the selected version and separate learning advice from experience. | BR12 |
 
-## Gap status after RB-202B
+## RB-202C · Operational decisions
+
+The product owner accepted the following policies on 2026-12-31. Numerical settings are initial pilot controls and planning assumptions. They do not establish provider pricing, enforceable provider billing guarantees or measured performance.
+
+| ID | Status | Decision and rationale |
+| --- | --- | --- |
+| D9 | Accepted | AI generation accounting and expenditure. Bound the entire operation before dispatch because charging only successful drafts misses failed and uncertain work. |
+| D16 | Accepted | Generation recovery, retries and concurrency. Durable ownership and checkpoints protect against lost work and duplicate processing after interruption. |
+| D17 | Accepted | Budget exhaustion behavior. Restrict paid work while preserving safe manual workflows, prior results and factual verification. |
+
+### Operational rule index
+
+The linked sections of [architecture](ARCHITECTURE.md), [AI workflow](AI_PIPELINE.md), [user requirements](PRD.md) and [tests](TESTING.md) detail the mechanisms and expected outcomes. This index defines the accepted policy.
+
+| Rule | Decision | Policy |
+| --- | --- | --- |
+| OR01 | D9 | One tailored draft from frozen inputs is one logical generation. Count every related provider attempt. Account for independent operations separately under the same monthly cap. |
+| OR02 | D9 | Cap each logical generation at ₹3 including corrections and retries. Bound every paid operation before dispatch. |
+| OR03 | D9 | Limit monthly AI expenditure to ₹1,500. Preserve outstanding obligations across resets. |
+| OR04 | D9 | Commit admission, idempotency, job and reservation atomically. Never admit against the same available money twice. |
+| OR05 | D9 | Settle each distinct usage event once, including chargeable failures. Release only confirmed unused funds. |
+| OR06 | D16 | Scope an idempotency key to account and operation. Match immutable input fingerprints on replay. Reject conflicting reuse. |
+| OR07 | D16 | A lightweight worker claims durable PostgreSQL jobs with exclusive, expiring execution ownership. |
+| OR08 | D16 | Resume from the last compatible validated checkpoint. Preserve historical inputs and processing versions. |
+| OR09 | D16 | Allow at most one automatic provider retry across a generation, subject to safety, authorization, cost and deadline. |
+| OR10 | D16 | Limit provider requests to 30 seconds. Target preview p95 under 90 seconds including queues, excluding user clarification time. |
+| OR11 | D9, D16 | Preserve uncertain spend and reconcile before repeating potentially processed work. Cancellation cannot erase charges. |
+| OR12 | D16 | Pilot for 100 accounts and 10 concurrent users. Limit active generations globally to three and active plus queued to one per account. |
+| OR13 | D16 | Admit up to seven waiting jobs, FIFO among eligible jobs. Queue wait limit 30 seconds, clarification expiry 24 hours, suggested polling every 2–5 seconds. |
+| OR14 | D17 | Block unaffordable AI work. Keep manual and deterministic work available. Require all checks for new exports. |
+| OR15 | D9, D17 | Default to synthetic development. Isolate explicitly authorized synthetic evaluation and conditional production. No live use authorized here. |
+
+### Initial expenditure plan · OR02–OR03
+
+| Generation stage | Planning ceiling |
+| --- | ---: |
+| JD analysis | ₹0.40 |
+| AI-assisted matching | ₹0.20 |
+| Resume generation | ₹1.20 |
+| Claim verification | ₹0.50 |
+| Corrections and retry reserve combined | ₹0.70 |
+| **Total** | **₹3.00** |
+
+| Monthly use | Planning allocation |
+| --- | ---: |
+| Resume generation | ₹1,200 |
+| Interview preparation | ₹150 |
+| AI profile extraction and editing | ₹75 |
+| Contingency | ₹75 |
+| **Total** | **₹1,500** |
+
+₹1,200 ÷ ₹3 = **400** full-cost generations. For the [500-generation capacity target](../DESIGN.md), ₹1,200 ÷ 500 = **₹2.40 maximum average** within this allocation. Capacity and affordability require separate experiments. Planning allocations do not authorize automatic transfers, higher limits or additional charges.
+
+### Period accounting · OR03
+
+**Proposed for owner review:** use Asia/Kolkata consistently, from local midnight on the first day inclusive to the next month's first midnight exclusive. Use one configured accounting zone for all users and persist the period identity. Under this proposal a hold belongs to its reservation month. Late usage settles against that hold in its original period. Reconcile discrepancies there, never as a second charge in the new month.
+
+Start a fresh period without rolling unused allowance forward. Keep prior open holds visible and reserved in their original ledger until evidenced settlement or release. Any new reservation uses the current period and respects the remaining lifetime generation cap. Never duplicate a hold across ledgers. If liability could fall in the new provider period and cannot be bounded, block affected new spend until reconciled. Confirm period alignment, release authority and handling of irreducibly uncertain charges before live adoption.
+
+### Operating modes · OR15
+
+| Mode | Inputs and provider | Spending boundary |
+| --- | --- | --- |
+| Development (default) | Synthetic fixtures, deterministic provider, deny external calls | Zero external AI expenditure |
+| Evaluation | Explicitly enabled live provider with synthetic data only, separate authorization before paid processing | Require a bounded authorized allowance. **₹100 proposed only** |
+| Production | Approved provider configuration, consented and permitted candidate data only after privacy and operational gates | ₹1,500/month, ₹3 per generation, three active generations globally |
+
+Separate credentials, configuration, data, ledgers and telemetry by environment. Missing or inconsistent configuration must disable live calls. Never fall back to a live provider or borrow another mode's allowance.
+
+## Gap status after RB-202C
 
 | [Gap](EXAMPLE.md) | Business status | Remaining work |
 | --- | --- | --- |
 | G01 | Accepted under D5 and D13 | **Open technical contract and verification.** Define source locators, explicit confirmation records, exact wording bindings and semantic validation. Test unrelated references and edits. |
 | G02 | Accepted under D6 | **Open technical contract and verification.** Define answer and Skip persistence, profile revision links and replay handling. Test reopening, repeat submission and reuse. |
 | G03 | Open | Authenticated reads, private downloads and ownership tests |
-| G04 | Open | Exact inputs, idempotency, durable checkpoints, recovery and retry scope |
-| G05 | Open | Billable unit, reservation and usage settlement, uncertain charges and exhaustion |
+| G04 | D16 operational policy accepted, implementation open | Persist frozen input and attempt relationships. Specify atomic claims and checkpoint writes, status, cancellation and resume APIs. Build worker ownership checks and test concurrent requests, restarts and stale writers. Verify provider replay evidence. |
+| G05 | D9 and D17 operational policy accepted, implementation open | Link period, operation, reservation, attempt and usage. Specify admission and settlement transactions, reconciliation and error APIs. Implement worker accounting. Verify price bounds, usage reporting and concurrent settlement under failure. |
 | G06 | Open | Permissions, redaction, provider handling, retention and deletion across artifacts and backups |
 | G07–G11 | Product rules recorded | Import review, ranking inputs and versions, revision history, rendering checks and interview bindings still need interfaces and tests |
-| G12–G13 | Open | Operational measurement fields and library labels |
+| G12–G13 | Open | Measurement requirements documented, telemetry implementation, runtime evidence and library labels pending |
 
 ## Unapproved decisions
 
@@ -80,9 +149,8 @@ The product owner explicitly approved the twelve [V1 business rules](PRD.md) on 
 | --- | --- | --- | --- |
 | D7 | Open | RB-202D | External AI processing permissions |
 | D8 | Open | RB-202D | Retention and deletion policies |
-| D9 | Open | RB-202C | AI generation accounting |
 | D10 | Open | RB-202D | Hosting, region and separate infrastructure budget |
-| D16 | Open | RB-202C | Recovery and retry behavior |
-| D17 | Open | RB-202C | Budget exhaustion behavior |
+
+Further review is needed for separate operation ceilings, the proposed accounting zone and evaluation allowance, reconciliation evidence and escalation, and measured processing deadlines. These details are outside the accepted numerical settings.
 
 Preserve [existing failure behavior and pilot constraints](../DESIGN.md) while these policies are reviewed. No schema, API, external processing, hosting choice or deployment is authorized by the product decisions. Keep real candidate data blocked until privacy and lifecycle decisions are resolved and safeguards verified.
